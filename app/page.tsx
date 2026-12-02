@@ -273,6 +273,19 @@ const projects: Project[] = [
     mediaKind: "desktop-app",
     media: { app: "/projects/file-bowling.png" },
   },
+  {
+    id: "kurimanju-beer",
+    number: "13",
+    title: "쿠리만쥬의 생맥주 한 잔",
+    category: "WEB GAME",
+    summary: "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
+    description: "맥주를 따르고 거품을 올린 뒤 쿠리만쥬에게 잔을 건네는 웹 미니게임입니다.",
+    detail: "맥주와 거품 버튼을 누르는 동안 잔이 차오릅니다. 쿠리만쥬의 반응과 점수를 확인하고, 330cc부터 500cc와 1000cc에 도전해 보세요.",
+    tags: ["미니게임", "생맥주"],
+    href: "https://kurimanjubeer.vercel.app/",
+    mediaKind: "web",
+    media: { desktop: "/projects/kurimanju-beer.webp" },
+  },
 ];
 
 function ArrowUpRight() {
@@ -284,6 +297,14 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
   const mobile = project.media.mobile;
   const app = project.media.app;
   const cls = `project-media media-${project.mediaKind} media-project-${project.id}${modal ? " is-modal" : ""}`;
+
+  if (project.id === "kurimanju-beer") {
+    return (
+      <div className={cls}>
+        <img src={desktop} alt="포장마차 카운터 앞 쿠리만쥬와 옆에 놓인 생맥주 탭" loading="lazy" decoding="async" />
+      </div>
+    );
+  }
 
   if (project.id === "hyeonbit-rug") {
     return <div className={cls}><img className="rug-card-art" src={app} alt="현빗러그 · 귀멸의 칼날" loading="lazy" decoding="async" /><span className="media-label">WINDOWS · 무설치</span></div>;
@@ -629,7 +650,7 @@ export default function Home() {
                     ) : project.downloads?.length ? (
                       <a href={project.downloads[0].href} download={project.downloads[0].filename}>앱 ZIP 다운로드 ↓</a>
                     ) : project.href ? (
-                      <a href={project.href} target="_blank" rel="noreferrer">Open <ArrowUpRight /></a>
+                      <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "Open"} <ArrowUpRight /></a>
                     ) : project.download ? (
                       <a href={project.download.primary} download={project.download.filename}>Download ↓</a>
                     ) : (
@@ -664,7 +685,7 @@ export default function Home() {
               <div><span>{selected.number}</span><span className="category-pill active">{selected.category}</span></div>
               <button ref={closeButtonRef} type="button" onClick={() => setSelected(null)} aria-label="모달 닫기">✕</button>
             </div>
-            <div className={`modal-image-wrap modal-media-${selected.mediaKind}`}><ProjectMedia project={selected} modal /></div>
+            <div className={`modal-image-wrap modal-media-${selected.mediaKind} modal-project-${selected.id}`}><ProjectMedia project={selected} modal /></div>
             <div className="modal-content">
               <div className="modal-title-block"><h2 id="modal-title">{selected.title}</h2><p>{selected.summary}</p></div>
               <div className="modal-description">
@@ -680,7 +701,7 @@ export default function Home() {
                     ))}
                   </div>
                 ) : selected.href ? (
-                  <a className="modal-cta" href={selected.href} target="_blank" rel="noreferrer">서비스 실행하기 <ArrowUpRight /></a>
+                  <a className="modal-cta" href={selected.href} target="_blank" rel="noreferrer">{selected.id === "kurimanju-beer" ? "게임 하기" : "서비스 실행하기"} <ArrowUpRight /></a>
                 ) : selected.download ? (
                   <div className="modal-download-actions">
                     <a className="modal-cta" href={selected.download.primary} download={selected.download.filename}>Windows 설치파일 다운로드 ↓</a>
