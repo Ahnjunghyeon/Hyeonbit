@@ -95,8 +95,21 @@ const profile: Profile = {
 
 const projects: Project[] = [
   {
-    id: "whitechrismas",
+    id: "kurimanju-beer",
     number: "01",
+    title: "쿠리만쥬의 생맥주 한 잔",
+    category: "WEB GAME",
+    summary: "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
+    description: "맥주를 따르고 거품을 올린 뒤 쿠리만쥬에게 잔을 건네는 웹 미니게임입니다.",
+    detail: "맥주와 거품 버튼을 누르는 동안 잔이 차오릅니다. 쿠리만쥬의 반응과 점수를 확인하고, 330cc부터 500cc와 1000cc에 도전해 보세요.",
+    tags: ["미니게임", "생맥주"],
+    href: "https://kurimanjubeer.vercel.app/",
+    mediaKind: "web",
+    media: { desktop: "/projects/kurimanju-beer.webp" },
+  },
+  {
+    id: "whitechrismas",
+    number: "02",
     title: "WhiteChrismas",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면과 창가에 내려앉는 포근한 겨울",
@@ -109,7 +122,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-winter-v3",
-    number: "02",
+    number: "03",
     title: "치이카와_겨울버전(WhiteChrismas 호환)",
     category: "WINDOWS DESKTOP APP",
     summary: "WhiteChrismas와 함께 즐기는 치이카와의 겨울",
@@ -122,7 +135,7 @@ const projects: Project[] = [
   },
   {
     id: "hyeonbit-rug",
-    number: "03",
+    number: "04",
     title: "현빗러그",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면 위에서 펼치는 나만의 검술",
@@ -135,7 +148,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-license",
-    number: "04",
+    number: "05",
     title: "치이카와 자격증 시험",
     category: "CHIIKAWA CERTIFICATE EXAM",
     summary: "치이카와 친구들과 함께하는 자격증 시험",
@@ -148,7 +161,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-windows",
-    number: "05",
+    number: "06",
     title: "치이카와 Windows 다운로드",
     category: "WINDOWS DESKTOP APP",
     summary: "WINDOWS용 바탕화면 치이카와 굿즈",
@@ -166,7 +179,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-assets",
-    number: "06",
+    number: "07",
     title: "치이카와 프롬프트",
     category: "AI APP BUILD GUIDE",
     summary: "Assets와 프롬프트로 바탕화면 캐릭터 앱 만들기",
@@ -180,7 +193,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-mac",
-    number: "07",
+    number: "08",
     title: "치이카와 Mac 다운로드(임시)",
     category: "MAC DESKTOP APP",
     summary: "Apple Silicon 맥에서 실행하는 치이카와 데스크톱 앱",
@@ -193,7 +206,7 @@ const projects: Project[] = [
   },
   {
     id: "flowmark",
-    number: "08",
+    number: "09",
     title: "Flowmark",
     category: "WEB + MOBILE",
     summary: "중요한 시장 흐름을 빠르게 확인하는 경제 뉴스 서비스",
@@ -211,7 +224,7 @@ const projects: Project[] = [
   },
   {
     id: "bap",
-    number: "09",
+    number: "10",
     title: "BAP.P",
     category: "MOBILE FIRST",
     summary: "밥 프레지던트 — 식사 선택을 더 재미있게 만드는 모바일 중심 서비스",
@@ -226,7 +239,7 @@ const projects: Project[] = [
   },
   {
     id: "usagi",
-    number: "10",
+    number: "11",
     title: "USAGI",
     category: "MOBILE FIRST",
     summary: "우리 사이의 기류를 해석하는 AI 관계 분석 서비스",
@@ -241,7 +254,7 @@ const projects: Project[] = [
   },
   {
     id: "folder-tree",
-    number: "11",
+    number: "12",
     title: "Folder Tree",
     category: "WEB ONLY",
     summary: "폴더의 구조만 빠르게 복제하는 웹 전용 도구",
@@ -256,7 +269,7 @@ const projects: Project[] = [
   },
   {
     id: "file-bowling",
-    number: "12",
+    number: "13",
     title: "File Bowling",
     category: "DESKTOP APP",
     summary: "바탕화면의 파일을 볼링처럼 날리는 Windows 설치형 프로그램",
@@ -272,19 +285,6 @@ const projects: Project[] = [
     },
     mediaKind: "desktop-app",
     media: { app: "/projects/file-bowling.png" },
-  },
-  {
-    id: "kurimanju-beer",
-    number: "13",
-    title: "쿠리만쥬의 생맥주 한 잔",
-    category: "WEB GAME",
-    summary: "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
-    description: "맥주를 따르고 거품을 올린 뒤 쿠리만쥬에게 잔을 건네는 웹 미니게임입니다.",
-    detail: "맥주와 거품 버튼을 누르는 동안 잔이 차오릅니다. 쿠리만쥬의 반응과 점수를 확인하고, 330cc부터 500cc와 1000cc에 도전해 보세요.",
-    tags: ["미니게임", "생맥주"],
-    href: "https://kurimanjubeer.vercel.app/",
-    mediaKind: "web",
-    media: { desktop: "/projects/kurimanju-beer.webp" },
   },
 ];
 
