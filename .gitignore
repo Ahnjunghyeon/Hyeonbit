@@ -43,7 +43,6 @@ Thumbs.db
 *.key
 
 
-
 # IMPORTANT:
 # public/downloads/ is intentionally NOT ignored.
 # File Bowling installer files are deployed as portfolio downloads.

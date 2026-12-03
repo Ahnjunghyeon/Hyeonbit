@@ -1,29 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type MediaKind = "mobile" | "web" | "responsive" | "desktop-app";
-type NotePhase = "settled" | "switching" | "entering";
-
-type IntroNote = {
-  id: string;
-  number: string;
-  label: string;
-  title: string;
-  description: string;
-};
-
-type Profile = {
-  englishName: string;
-  roleLabel: string;
-  eyebrow: string;
-  headlineTop: string;
-  headlineBottom: string;
-  introTitle: string;
-  introParagraphs: string[];
-  introHighlight: string;
-};
-
 type Project = {
   id: string;
   number: string;
@@ -47,50 +26,6 @@ type Project = {
     mobile?: string;
     app?: string;
   };
-};
-
-const introNotes: IntroNote[] = [
-  {
-    id: "observe",
-    number: "01",
-    label: "IDEAS I NOTICE",
-    title: "불편한 순간이 아이디어가 돼요.",
-    description: "‘이런 게 있으면 좋겠다’ 싶은 순간을 그냥 지나치지 않고, 직접 만들어볼 방법을 생각해요.",
-  },
-  {
-    id: "build",
-    number: "02",
-    label: "MAKING IT REAL",
-    title: "생각만 하던 걸 직접 만들어봐요.",
-    description: "작은 화면 하나부터 실제로 써볼 수 있는 서비스까지, 아이디어가 움직이는 순간이 제일 재밌어요.",
-  },
-  {
-    id: "flow",
-    number: "03",
-    label: "THE LITTLE DETAILS",
-    title: "쓰는 사람 입장도 놓치지 않으려고 해요.",
-    description: "만드는 재미만큼 처음 쓰는 사람도 편하게 쓸 수 있는지 살펴보고, 어색한 부분은 계속 다듬어요.",
-  },
-  {
-    id: "play",
-    number: "04",
-    label: "WHAT I’M EXPLORING",
-    title: "요즘은 AI랑 이것저것 만들어봐요.",
-    description: "바이브코딩으로 떠오른 아이디어를 빠르게 앱으로 만들어보고, 마음에 드는 건 실제로 써볼 수 있게 다듬어요.",
-  },
-];
-
-const profile: Profile = {
-  englishName: "HYEON_BIT",
-  roleLabel: "현빗 | AI 바이브코딩",
-  eyebrow: "HYEON_BIT / SIDE PROJECT / BUILD",
-  headlineTop: "현빗의",
-  headlineBottom: "사이드프로젝트 개발",
-  introTitle: "IDEA + VIVE CODING",
-  introParagraphs: [
-    " ",
-  ],
-  introHighlight: " ",
 };
 
 const projects: Project[] = [
@@ -288,6 +223,15 @@ const projects: Project[] = [
   },
 ];
 
+const playProjects = [
+  ...projects.filter((project) => project.id === "kurimanju-beer" || project.id === "whitechrismas"),
+  ...projects.filter((project) => project.id === "file-bowling"),
+  ...projects.filter((project) => !["kurimanju-beer", "whitechrismas", "file-bowling"].includes(project.id)),
+];
+
+const instagramHandle = "@hey.hyeonnn";
+const instagramUrl = "https://www.instagram.com/hey.hyeonnn?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==";
+
 function ArrowUpRight() {
   return <span aria-hidden="true">↗</span>;
 }
@@ -364,25 +308,11 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
   );
 }
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
 export default function Home() {
   const [selected, setSelected] = useState<Project | null>(null);
   const routeInitializedRef = useRef(false);
-  const [introNoteIndex, setIntroNoteIndex] = useState(0);
-  const [notePhase, setNotePhase] = useState<NotePhase>("settled");
-  const [peelProgress, setPeelProgress] = useState(0);
-  const [isDraggingNote, setIsDraggingNote] = useState(false);
-
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
-  const noteTimerRef = useRef<number | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
-  const dragPointerIdRef = useRef<number | null>(null);
-  const dragStartXRef = useRef<number | null>(null);
-  const skipClickRef = useRef(false);
-
   useEffect(() => {
     const url = new URL(window.location.href);
     if (!routeInitializedRef.current) {
@@ -421,261 +351,77 @@ export default function Home() {
     };
   }, [selected]);
 
-  useEffect(() => {
-    return () => {
-      if (noteTimerRef.current) window.clearTimeout(noteTimerRef.current);
-      if (animationFrameRef.current) window.cancelAnimationFrame(animationFrameRef.current);
-    };
-  }, []);
-
-  const introNote = introNotes[introNoteIndex];
-  const noteBusy = notePhase !== "settled";
-
-  const stopAnimations = () => {
-    if (noteTimerRef.current) {
-      window.clearTimeout(noteTimerRef.current);
-      noteTimerRef.current = null;
-    }
-    if (animationFrameRef.current) {
-      window.cancelAnimationFrame(animationFrameRef.current);
-      animationFrameRef.current = null;
-    }
-  };
-
-  const animateProgress = (from: number, to: number, duration: number, onComplete?: () => void) => {
-    stopAnimations();
-    const start = performance.now();
-
-    const step = (now: number) => {
-      const elapsed = now - start;
-      const t = clamp(elapsed / duration, 0, 1);
-      const eased = easeOutCubic(t);
-      const next = from + (to - from) * eased;
-      setPeelProgress(next);
-
-      if (t < 1) {
-        animationFrameRef.current = window.requestAnimationFrame(step);
-      } else {
-        animationFrameRef.current = null;
-        onComplete?.();
-      }
-    };
-
-    animationFrameRef.current = window.requestAnimationFrame(step);
-  };
-
-  const showNextNote = () => {
-    setIntroNoteIndex((current) => (current + 1) % introNotes.length);
-    setPeelProgress(0);
-    setNotePhase("entering");
-    noteTimerRef.current = window.setTimeout(() => {
-      setNotePhase("settled");
-      noteTimerRef.current = null;
-    }, 220);
-  };
-
-  const triggerNoteChange = (fromProgress = peelProgress) => {
-    if (noteBusy) return;
-    setIsDraggingNote(false);
-    setNotePhase("switching");
-    animateProgress(fromProgress, 1, 420, () => {
-      noteTimerRef.current = window.setTimeout(() => {
-        showNextNote();
-      }, 24);
-    });
-  };
-
-  const handlePostitClick = () => {
-    if (skipClickRef.current) {
-      skipClickRef.current = false;
-      return;
-    }
-    if (isDraggingNote || noteBusy) return;
-    triggerNoteChange(0);
-  };
-
-  const handlePostitPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (noteBusy) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const offsetX = event.clientX - rect.left;
-    const offsetY = event.clientY - rect.top;
-    const insidePeelZone = offsetX >= rect.width * 0.6 && offsetY >= rect.height * 0.45;
-    if (!insidePeelZone) return;
-
-    stopAnimations();
-    dragPointerIdRef.current = event.pointerId;
-    dragStartXRef.current = event.clientX;
-    skipClickRef.current = false;
-    setIsDraggingNote(true);
-    setNotePhase("settled");
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handlePostitPointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!isDraggingNote || dragPointerIdRef.current !== event.pointerId || dragStartXRef.current === null) return;
-    const deltaX = Math.max(0, dragStartXRef.current - event.clientX);
-    const progress = clamp(deltaX / 140, 0, 1);
-    setPeelProgress(progress);
-  };
-
-  const handlePostitPointerUp = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (dragPointerIdRef.current !== event.pointerId) return;
-    event.currentTarget.releasePointerCapture(event.pointerId);
-    dragPointerIdRef.current = null;
-    dragStartXRef.current = null;
-    setIsDraggingNote(false);
-
-    if (peelProgress >= 0.36) {
-      skipClickRef.current = true;
-      triggerNoteChange(peelProgress);
-    } else {
-      skipClickRef.current = true;
-      animateProgress(peelProgress, 0, 240, () => {
-        setPeelProgress(0);
-      });
-    }
-  };
-
-  const handlePostitPointerCancel = () => {
-    dragPointerIdRef.current = null;
-    dragStartXRef.current = null;
-    setIsDraggingNote(false);
-    animateProgress(peelProgress, 0, 180, () => {
-      setPeelProgress(0);
-    });
-  };
-
   return (
-    <main>
-      <header className="site-header">
-        <div className="site-header-inner page-shell">
-          <a className="wordmark" href="#top" aria-label="홈으로 이동">· {profile.englishName}</a>
-          <nav aria-label="주요 메뉴"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-        </div>
+    <main className="play-site">
+      <header className="play-header play-shell" id="top">
+        <a className="play-brand" href="#top">hyeon-bit</a>
+        <nav aria-label="주요 메뉴">
+          <a className="play-nav-current" href="#projects">게임과 앱</a>
+          <a href="#contact">문의</a>
+          <a href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
+        </nav>
       </header>
 
-      <section className="hero hero-notes" id="top">
-        <div className="page-shell hero-inner">
-          <div className="hero-kicker"><span className="live-dot" /> {profile.roleLabel}</div>
-
-          <div className="hero-stage">
-            <div className="hero-statement">
-              <p className="hero-eyebrow">{profile.eyebrow}</p>
-              <h1>{profile.headlineTop}<span>{profile.headlineBottom}</span></h1>
-              <p className="hero-intro-title">{profile.introTitle}</p>
-              <div className="hero-subcopy hero-personal-copy">
-                {profile.introParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                <p><strong>{profile.introHighlight}</strong></p>
-              </div>
-              {/* <p className="hero-signature">A FEW NOTES ABOUT HYEON_BIT.</p> */}
-            </div>
-
-            <div className={`playground note-playground phase-${notePhase}`} aria-live="polite">
-              <div className="notes-caption">
-                <span>NOTE BOARD · ABOUT ME</span>
-                <strong>{introNote.number} / {String(introNotes.length).padStart(2, "0")}</strong>
-              </div>
-
-              <div className="notes-scene">
-                <div className="note-board" aria-hidden="true" />
-                <button
-                  type="button"
-                  className={`postit-stack ${isDraggingNote ? "is-dragging" : ""}`}
-                  onClick={handlePostitClick}
-                  onPointerDown={handlePostitPointerDown}
-                  onPointerMove={handlePostitPointerMove}
-                  onPointerUp={handlePostitPointerUp}
-                  onPointerCancel={handlePostitPointerCancel}
-                  disabled={noteBusy}
-                  aria-label="포스트잇을 눌러 다음 소개 메모 보기"
-                  style={{ ["--peel-progress" as string]: String(peelProgress) }}
-                >
-                  <span className="postit-under under-one" aria-hidden="true" />
-                  <span className="postit-under under-two" aria-hidden="true" />
-                  <span className="postit-note">
-                    <span className="postit-content">
-                      <span className="postit-label">{introNote.label}</span>
-                      <strong>{introNote.title}</strong>
-                      <p>{introNote.description}</p>
-                      <span className="postit-index">{introNote.number}</span>
-                    </span>
-                    <span className="postit-peel-shadow" aria-hidden="true" />
-                    <span className="postit-peel-sheet" aria-hidden="true" />
-                  </span>
-                </button>
-              </div>
-
-              <div className="hero-product-result note-result is-visible">
-                <span className="hero-product-number">PEEL TO THE NEXT NOTE</span>
-                <strong className="hero-about-title">한 장씩 넘기며 현빗을 소개합니다.</strong>
-                <p>메모지를 클릭하거나 오른쪽 아래 모서리를 잡아당겨 다음 장을 넘겨보세요.</p>
-              </div>
-
-              <button type="button" className="playground-hint" onClick={() => triggerNoteChange(0)} disabled={noteBusy}>
-                NEXT NOTE <span>↑</span>
-              </button>
-            </div>
-          </div>
-
-          <a className="hero-scroll" href="#projects">SEE SIDE PROJECTS <span>↓</span></a>
-        </div>
+      <section className="play-intro play-shell" aria-labelledby="play-title">
+        <h1 id="play-title">오늘 뭐 해볼까요?</h1>
+        <p>헤이현이 퇴근하고 만든 게임과 앱입니다.</p>
       </section>
 
-      <section className="projects-section" id="projects">
-        <div className="page-shell section-shell">
-          <div className="section-heading side-project-heading">
-            <h2>SIDE PROJECT</h2>
-            <p>현빗이 직접 만들고 배포해 본 서비스와 도구들입니다.</p>
-          </div>
-
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article className={`project-card project-card-${project.mediaKind} project-card-${project.id}`} key={project.id}>
-                <div className="project-card-head">
-                  <div className="project-title-line"><span>{project.number}</span><h3>{project.title}</h3></div>
-                  <span className="project-platform">{project.category}</span>
-                </div>
+      <section className="play-projects play-shell" id="projects" aria-label="만든 게임과 앱">
+        <div className="play-grid">
+          {playProjects.map((project) => (
+              <article className={`play-card play-card-${project.id}`} key={project.id}>
+                {project.id === "kurimanju-beer" && (
+                  <div className="play-window-tab" aria-hidden="true"><i /><i /><i /></div>
+                )}
                 <button className="project-visual" type="button" onClick={() => setSelected(project)} aria-label={`${project.title} 상세 보기`}>
                   <ProjectMedia project={project} />
-                  <span className="visual-overlay">VIEW</span>
                 </button>
-                <div className="project-card-foot">
+                <div className="play-card-copy">
+                  <h2>{project.title}</h2>
                   <p>{project.summary}</p>
-                  <div className="project-actions">
-                    <button type="button" onClick={() => setSelected(project)}>Info</button>
+                  <div className="play-actions">
+                    <button type="button" onClick={() => setSelected(project)}>상세 보기</button>
                     {project.notionUrl ? (
                       <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
                     ) : project.downloads?.length ? (
                       <a href={project.downloads[0].href} download={project.downloads[0].filename}>앱 ZIP 다운로드 ↓</a>
                     ) : project.href ? (
-                      <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "Open"} <ArrowUpRight /></a>
+                      <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "웹에서 열기"} <ArrowUpRight /></a>
                     ) : project.download ? (
-                      <a href={project.download.primary} download={project.download.filename}>Download ↓</a>
+                      <a href={project.download.primary} download={project.download.filename}>다운로드 ↓</a>
                     ) : (
                       <span className="coming-soon">Windows app</span>
                     )}
                   </div>
                 </div>
               </article>
-            ))}
+          ))}
+        </div>
+      </section>
+
+      <section className="play-contact play-shell" aria-labelledby="contact-title">
+        <h2 id="contact-title">
+          <a href={instagramUrl} target="_blank" rel="noreferrer">
+            Instagram {instagramHandle} <ArrowUpRight />
+          </a>
+        </h2>
+        <p>앱이나 게임을 써보고 궁금한 점이 있거나 협업을 제안하고 싶으시면 인스타그램 DM으로 편하게 연락해 주세요.</p>
+        <div className="play-contact-email" id="contact">
+          <span>Contact</span>
+          <a href="mailto:hyeonbit1271@gmail.com">hyeonbit1271@gmail.com <ArrowUpRight /></a>
+        </div>
+      </section>
+
+      <footer className="play-footer">
+        <div className="play-shell play-footer-inner">
+          <div>
+            <a className="play-footer-brand" href="#top">hyeon-bit</a>
+            <p>퇴근 후 만든 작은 게임과 앱.</p>
+            <small>© 2026 <a href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a></small>
           </div>
+          <a href="#top">맨 위로 ↑</a>
         </div>
-      </section>
-
-      <section className="contact-section" id="contact">
-        <div className="page-shell contact-shell">
-          <p>CONTACT</p>
-          {/* <h2>현빗과 함께 만들어보고 싶은 아이디어가 있다면 편하게 연락해주세요.</h2> */}
-          <div className="contact-bottom">
-            {/* <p>작은 아이디어부터 실제 서비스 프로토타입까지 함께 이야기할 수 있습니다.</p> */}
-            <a href="mailto:hyeonbit1271@gmail.com">hyeonbit1271@gmail.com <ArrowUpRight /></a></div>
-        </div>
-      </section>
-
-      <footer>
-        <div className="page-shell footer-shell"><span>© 2026 HYEON_BIT</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
 
       {selected && (

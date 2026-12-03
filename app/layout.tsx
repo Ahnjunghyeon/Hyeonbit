@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
+import "./play.css";
 
 export const metadata: Metadata = {
-  title: "Hyeon Bit — Products",
-  description: "나의 아이디어를 실제 서비스로 구현하는 Hyeon Bit의 제품 포트폴리오입니다.",
+  title: "hyeon-bit | 헤이현이 만든 게임과 앱",
+  description: "헤이현이 퇴근하고 만든 게임과 앱입니다.",
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#282b32",
+  themeColor: "#faf7f1",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
