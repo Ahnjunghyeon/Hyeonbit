@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 import "./play.css";
+import "./snow.css";
 
 export const metadata: Metadata = {
   title: "hyeon-bit | 헤이현이 만든 게임과 앱",

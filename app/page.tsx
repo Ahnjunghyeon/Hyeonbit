@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Snowfall, SnowWindow, type SnowState } from "./snow-window";
 
 type MediaKind = "mobile" | "web" | "responsive" | "desktop-app";
 type Project = {
@@ -304,6 +305,7 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
 
 export default function Home() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [snow, setSnow] = useState<SnowState>({ mode: "ready", revision: 0, hasCover: false });
   const routeInitializedRef = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
@@ -345,8 +347,25 @@ export default function Home() {
     };
   }, [selected]);
 
+  function toggleSnow() {
+    setSnow((current) => ({
+      ...current,
+      mode: current.mode === "falling" ? "paused" : "falling",
+      hasCover: true,
+    }));
+  }
+
+  function clearSnow() {
+    setSnow((current) => ({
+      ...current,
+      revision: current.revision + 1,
+      hasCover: current.mode === "falling",
+    }));
+  }
+
   return (
-    <main className="play-site">
+    <main className="play-site" data-snow={snow.mode}>
+      {snow.mode === "falling" && !selected && <Snowfall />}
       <header className="play-header play-shell" id="top">
         <a className="play-brand" href="#top">hyeon-bit</a>
         <nav aria-label="주요 메뉴">
@@ -357,16 +376,23 @@ export default function Home() {
       </header>
 
       <section className="play-intro play-shell" aria-labelledby="play-title">
-        <h1 id="play-title">오늘 뭐 해볼까요?</h1>
-        <p>헤이현이 퇴근하고 만든 게임과 앱입니다.</p>
+        <SnowWindow snow={snow} onToggle={toggleSnow} onClear={clearSnow} />
+        <a className="play-intro-handle" href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
+        <h1 id="play-title">안녕하세요, 헤이현입니다.</h1>
+        <p>프론트엔드 개발자입니다. 해보고싶은 아이디어로 개발합니다!</p>
       </section>
 
       <section className="play-projects play-shell" id="projects" aria-label="만든 게임과 앱">
         <div className="play-grid">
           {projects.map((project) => (
-              <article className={`play-card play-card-${project.id}`} key={project.id}>
-                {project.id === "kurimanju-beer" && (
-                  <div className="play-window-tab" aria-hidden="true"><i /><i /><i /></div>
+              <article className={`play-card play-card-${project.id}`} id={`project-${project.id}`} key={project.id}>
+                {project.id === "kurimanju-beer" ? (
+                  <div className="play-window-tab" aria-hidden="true">
+                    <i /><i /><i />
+                    {snow.hasCover && <span key={snow.revision} className="play-snow-cap" />}
+                  </div>
+                ) : (
+                  snow.hasCover && <span key={snow.revision} className="play-snow-cap" aria-hidden="true" />
                 )}
                 <button className="project-visual" type="button" onClick={() => setSelected(project)} aria-label={`${project.title} 상세 보기`}>
                   <ProjectMedia project={project} />
@@ -407,7 +433,6 @@ export default function Home() {
         <div className="play-shell play-footer-inner">
           <div>
             <a className="play-footer-brand" href="#top">hyeon-bit</a>
-            <p>퇴근 후 만든 작은 게임과 앱.</p>
             <small>© 2026 <a href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a></small>
           </div>
           <a href="#top">맨 위로 ↑</a>

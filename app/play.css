@@ -30,9 +30,11 @@
 .play-header nav { font-size: 14px; font-weight: 650; }
 .play-brand { font-size: clamp(26px, 4vw, 38px); font-weight: 850; letter-spacing: -.05em; }
 .play-nav-current { padding: 8px 14px; background: var(--play-rose); color: white; border-radius: 999px; }
-.play-intro { padding-block: clamp(32px, 6vw, 86px) 50px; }
-.play-intro h1 { margin: 0; font-size: clamp(38px, 7vw, 88px); line-height: 1.1; letter-spacing: -.07em; }
-.play-intro p { margin: 16px 0 0; font-size: clamp(15px, 2.25vw, 23px); word-break: keep-all; }
+.play-intro { padding-block: clamp(24px, 5vw, 56px) 44px; text-align: center; }
+.play-intro-handle { display: inline-block; margin-bottom: 10px; color: var(--play-rose); font-weight: 700; }
+.play-intro-handle:hover { text-decoration: underline; text-underline-offset: 4px; }
+.play-intro h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); line-height: 1.2; letter-spacing: -.045em; }
+.play-intro p { max-width: 46ch; margin: 12px auto 0; line-height: 1.6; font-size: clamp(14px, 2vw, 17px); word-break: keep-all; }
 .play-projects { padding: 20px 0 84px; scroll-margin-top: 24px; }
 .play-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
@@ -74,26 +76,31 @@
 .play-actions a:hover, .play-actions button:hover { background: #e8f3ec; }
 
 .play-card-kurimanju-beer {
+  --play-window-stroke: 2px;
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
   gap: clamp(10px, 3vw, 30px);
   padding: 16px;
-  border-width: 2px;
+  border-width: var(--play-window-stroke);
+}
+
+.play-card.play-card-kurimanju-beer {
+  border-top-right-radius: 0;
 }
 
 .play-window-tab {
   position: absolute;
-  bottom: calc(100% - 1px);
-  right: -2px;
+  bottom: 100%;
+  right: calc(-1 * var(--play-window-stroke));
   width: min(36%, 285px);
   height: 27px;
   display: flex;
   align-items: center;
   gap: 6px;
   padding-inline: 14px;
-  border: 2px solid var(--play-line);
+  border: var(--play-window-stroke) solid var(--play-line);
   border-bottom: 0;
   border-radius: 15px 15px 0 0;
   background: #edcbd5;
@@ -152,7 +159,7 @@
 .play-footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .play-footer a { color: inherit; }
 .play-footer-brand { font-size: 18px; font-weight: 850; letter-spacing: -.04em; }
-.play-footer p { margin: 6px 0 12px; }
+.play-footer small { display: block; margin-top: 6px; }
 .play-contact a:hover, .play-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 700px) {
@@ -160,11 +167,23 @@
   .play-header { padding-block: 18px; }
   .play-header nav { gap: 10px 14px; font-size: 12px; }
   .play-projects { padding-bottom: 48px; }
-  .play-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .play-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .play-card { padding: 12px; border-radius: 16px; }
   .play-card-kurimanju-beer { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .play-card-copy { padding-inline: 4px; }
   .play-card-copy h2 { overflow-wrap: anywhere; }
+  .play-card:not(.play-card-kurimanju-beer) { padding: 8px; }
+  .play-card:not(.play-card-kurimanju-beer) .play-card-copy h2 { font-size: clamp(15px, 3.4vw, 22px); }
+  .play-card:not(.play-card-kurimanju-beer) .play-card-copy p { margin-bottom: 10px; font-size: 13px; overflow-wrap: anywhere; }
+  .play-card:not(.play-card-kurimanju-beer) .play-actions { flex-direction: column; align-items: stretch; gap: 2px; }
+  .play-card:not(.play-card-kurimanju-beer) .play-actions a,
+  .play-card:not(.play-card-kurimanju-beer) .play-actions button {
+    padding-inline: 6px;
+    font-size: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .play-card:not(.play-card-kurimanju-beer) .project-visual { border-radius: 10px; }
   .play-actions { gap: 8px; }
   .play-actions a { flex: 1 1 auto; }
   .play-actions button { flex: 0 0 auto; }
