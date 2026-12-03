@@ -223,12 +223,6 @@ const projects: Project[] = [
   },
 ];
 
-const playProjects = [
-  ...projects.filter((project) => project.id === "kurimanju-beer" || project.id === "whitechrismas"),
-  ...projects.filter((project) => project.id === "file-bowling"),
-  ...projects.filter((project) => !["kurimanju-beer", "whitechrismas", "file-bowling"].includes(project.id)),
-];
-
 const instagramHandle = "@hey.hyeonnn";
 const instagramUrl = "https://www.instagram.com/hey.hyeonnn?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==";
 
@@ -369,7 +363,7 @@ export default function Home() {
 
       <section className="play-projects play-shell" id="projects" aria-label="만든 게임과 앱">
         <div className="play-grid">
-          {playProjects.map((project) => (
+          {projects.map((project) => (
               <article className={`play-card play-card-${project.id}`} key={project.id}>
                 {project.id === "kurimanju-beer" && (
                   <div className="play-window-tab" aria-hidden="true"><i /><i /><i /></div>
@@ -381,7 +375,6 @@ export default function Home() {
                   <h2>{project.title}</h2>
                   <p>{project.summary}</p>
                   <div className="play-actions">
-                    <button type="button" onClick={() => setSelected(project)}>상세 보기</button>
                     {project.notionUrl ? (
                       <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
                     ) : project.downloads?.length ? (
@@ -393,6 +386,7 @@ export default function Home() {
                     ) : (
                       <span className="coming-soon">Windows app</span>
                     )}
+                    <button type="button" onClick={() => setSelected(project)}>상세 보기</button>
                   </div>
                 </div>
               </article>
@@ -400,17 +394,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="play-contact play-shell" aria-labelledby="contact-title">
-        <h2 id="contact-title">
-          <a href={instagramUrl} target="_blank" rel="noreferrer">
-            Instagram {instagramHandle} <ArrowUpRight />
-          </a>
-        </h2>
-        <p>앱이나 게임을 써보고 궁금한 점이 있거나 협업을 제안하고 싶으시면 인스타그램 DM으로 편하게 연락해 주세요.</p>
-        <div className="play-contact-email" id="contact">
-          <span>Contact</span>
-          <a href="mailto:hyeonbit1271@gmail.com">hyeonbit1271@gmail.com <ArrowUpRight /></a>
-        </div>
+      <section className="play-contact play-shell" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <a className="play-contact-primary" href={instagramUrl} target="_blank" rel="noreferrer">
+          Instagram {instagramHandle} <ArrowUpRight />
+        </a>
+        <p>문의나 협업 제안은 인스타그램 DM으로 편하게 보내 주세요.</p>
+        <a className="play-contact-email" href="mailto:hyeonbit1271@gmail.com">hyeonbit1271@gmail.com</a>
       </section>
 
       <footer className="play-footer">

@@ -102,39 +102,41 @@
 .play-window-tab i { width: 7px; height: 7px; border-radius: 50%; background: var(--play-rose); }
 .play-window-tab i:last-child { background: var(--play-line); }
 .play-card-kurimanju-beer .play-card-copy h2 { font-size: clamp(28px, 4.3vw, 52px); }
-.play-card-kurimanju-beer .play-actions a { order: -1; background: var(--play-rose); border-color: var(--play-rose); color: white; }
+.play-card-kurimanju-beer .play-actions a { background: var(--play-rose); border-color: var(--play-rose); color: white; }
 .play-card-kurimanju-beer .play-actions a:hover { background: #783246; }
 .play-contact {
   margin-bottom: clamp(40px, 7vw, 84px);
-  padding: clamp(20px, 4vw, 40px);
-  border: 1px solid var(--play-line);
-  border-radius: 22px;
-  background: var(--play-card);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid #c6d8cf;
+  scroll-margin-top: 24px;
 }
 
 .play-contact h2 {
-  margin: 0;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.play-contact-primary {
+  display: inline-block;
+  color: var(--play-rose);
   font-size: clamp(23px, 4vw, 36px);
+  font-weight: 750;
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
 }
 
-.play-contact h2 a { color: var(--play-rose); }
-.play-contact p { margin: 12px 0 0; max-width: 52ch; line-height: 1.7; word-break: keep-all; }
+.play-contact p { margin: 8px 0 0; max-width: 52ch; line-height: 1.7; word-break: keep-all; }
 
 .play-contact-email {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #c6d8cf;
-  font-size: 14px;
-  scroll-margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #52685e;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
-
-.play-contact-email span { font-weight: 700; }
 
 .play-site .play-footer {
   display: block;
@@ -153,19 +155,17 @@
 .play-footer p { margin: 6px 0 12px; }
 .play-contact a:hover, .play-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .play-shell { width: calc(100% - 32px); }
   .play-header { padding-block: 18px; }
   .play-header nav { gap: 10px 14px; font-size: 12px; }
-  .play-card { padding: 8px; border-radius: 16px; }
-  .play-card-kurimanju-beer { grid-template-columns: minmax(0, 1fr); }
-  .play-grid { gap: 12px; }
+  .play-projects { padding-bottom: 48px; }
+  .play-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .play-card { padding: 12px; border-radius: 16px; }
+  .play-card-kurimanju-beer { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .play-card-copy { padding-inline: 4px; }
   .play-card-copy h2 { overflow-wrap: anywhere; }
-  .play-actions { gap: 4px; }
-  .play-actions a, .play-actions button { font-size: 12px; padding-inline: 8px; }
-}
-
-@media (max-width: 360px) {
-  .play-grid { grid-template-columns: minmax(0, 1fr); }
+  .play-actions { gap: 8px; }
+  .play-actions a { flex: 1 1 auto; }
+  .play-actions button { flex: 0 0 auto; }
 }
