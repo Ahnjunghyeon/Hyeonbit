@@ -7,8 +7,8 @@ let maple: Path2D | undefined;
 
 type RainTrail = { x: number; y: number; radius: number; wind: number; speed: number };
 
-const waterEdge = "#60778452";
-const waterHighlight = "#ffffffb8";
+const waterEdge = "#576f7f3d";
+const waterHighlight = "#ffffffa6";
 
 function traceWater(path: Path2D, x: number, y: number, dx: number, dy: number, reflection: boolean) {
   const length = reflection ? 0.62 : 1;

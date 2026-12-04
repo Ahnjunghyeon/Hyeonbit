@@ -5,6 +5,7 @@
   --play-ink: #f0f4f2;
   --play-line: #748e87;
   --play-link: #f1b4c8;
+  --play-primary-hover: #783246;
   --play-muted: #b8c8c4;
   --play-divider: #4a5d58;
   --play-hover: #35423f;
@@ -15,12 +16,27 @@
   color: var(--play-ink);
 }
 
+:is(.play-site[data-season="winter"], .play-site[data-season="auto"]) {
+  --play-rose: #36556d;
+  --play-primary-hover: #45677f;
+  --play-control-border: #7898ac;
+  --play-link: #b8dceb;
+  --play-tab: #344a58;
+  --play-window-dot: #c9e5f2;
+  --season-selected: #c9e5f2;
+  --season-selected-ink: #203846;
+}
+
 :is(.play-site[data-season="spring"], [data-initial-season="spring"] .play-site[data-season="auto"]) {
   --play-background: #faf3e9;
   --play-card: #fffaf5;
   --play-ink: #43332e;
   --play-line: #a17b78;
   --play-link: #903a59;
+  --play-rose: #b44569;
+  --play-primary-hover: #9c3557;
+  --season-selected: #f5cad7;
+  --season-selected-ink: #723047;
   --play-muted: #6e5650;
   --play-divider: #e0ccc4;
   --play-hover: #f5e7e4;
@@ -168,7 +184,7 @@
 .play-window-tab i:last-child { background: var(--play-line); }
 .play-card-kurimanju-beer .play-card-copy h2 { font-size: clamp(28px, 4.3vw, 52px); }
 .play-card-kurimanju-beer .play-actions a { background: var(--play-rose); border-color: var(--play-link); color: white; }
-.play-card-kurimanju-beer .play-actions a:hover { background: #783246; }
+.play-card-kurimanju-beer .play-actions a:hover { background: var(--play-primary-hover); }
 .play-contact {
   margin-bottom: clamp(40px, 7vw, 84px);
   padding-top: clamp(24px, 4vw, 40px);

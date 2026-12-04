@@ -1,6 +1,6 @@
 export const SURFACE_SAMPLE = 2;
 
-export type RestingPiece = { column: number; radius: number; angle: number; variant: number };
+export type RestingPiece = { column: number; radius: number; angle: number; variant: number; layer: number };
 
 export type WeatherSurface = {
   key: string;
@@ -10,6 +10,7 @@ export type WeatherSurface = {
   cover: Float32Array;
   pieces: RestingPiece[];
   kind: "text" | "frame";
+  blocksLeftRainRunoff?: boolean;
   limit: number;
 };
 
@@ -38,6 +39,7 @@ function roundedEdge(element: HTMLElement, key: string): WeatherSurface {
   return {
     key, edge, left: rect.left + scrollX, top: rect.top + scrollY,
     cover: new Float32Array(edge.length), pieces: [], kind: "frame", limit: 11,
+    blocksLeftRainRunoff: element.classList.contains("play-window-tab"),
   };
 }
 
