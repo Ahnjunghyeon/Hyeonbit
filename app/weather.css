@@ -1,0 +1,122 @@
+.play-weather-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.play-weather-layer[data-suspended="true"] { visibility: hidden; }
+
+.intro-snow { max-width: 340px; margin: 0 auto 18px; }
+.intro-snow-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 116px;
+  padding-bottom: 4px;
+  overflow: hidden;
+}
+
+.intro-snow-window {
+  display: grid;
+  place-items: center;
+  width: 156px;
+  height: 82px;
+  border: 1px solid var(--play-line);
+  border-top: 14px solid var(--play-tab);
+  border-radius: 9px;
+  background: #e6f2ee;
+  color: #6ba1b8;
+  font-size: 26px;
+}
+
+.intro-snow-window[data-closed="true"] { visibility: hidden; }
+
+[data-season="winter"] .intro-snow-window { background: #303c42; }
+[data-season="spring"] .intro-snow-window { background: #f8e5e9; color: #9d4260; }
+[data-season="summer"] .intro-snow-window { background: #e3f2fb; color: #866017; }
+[data-season="autumn"] .intro-snow-window { background: #f4e7ed; }
+
+.intro-snow-close {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: calc(50% + 36px);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.intro-snow-close span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--play-card);
+  color: var(--play-link);
+}
+
+.intro-snow-close:hover span { background: var(--play-hover); }
+.intro-snow-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.intro-snow-action {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--play-line);
+  border-radius: 999px;
+  background: var(--play-card);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.intro-snow-action:disabled { opacity: .5; cursor: default; }
+.intro-snow-primary { border-color: var(--play-link); background: var(--play-rose); color: white; }
+.intro-snow-primary:hover { background: #783246; }
+.intro-snow-result { min-height: 28px; padding-top: 6px; font-size: 13px; }
+.intro-snow-result a { color: var(--play-link); text-decoration: underline; text-underline-offset: 3px; }
+
+.intro-snow-hint {
+  display: block;
+  color: var(--play-muted);
+  margin-bottom: 3px;
+}
+
+@media (hover: none) {
+  .intro-snow-hint { display: none; }
+}
+
+
+.season-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 260px;
+  margin: 0 auto 6px;
+}
+
+.season-picker button {
+  min-height: 44px;
+  border: 1px solid var(--play-line);
+  border-radius: 9px;
+  background: var(--play-card);
+  color: var(--play-ink);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.season-picker button:hover { background: var(--play-hover); }
+.season-picker button[aria-pressed="true"] {
+  border-color: var(--play-link);
+  background: var(--play-link);
+  color: var(--play-background);
+  font-weight: 750;
+}

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Snowfall, SnowWindow, type SnowState } from "./snow-window";
+import { SeasonWindow, type WeatherState } from "./season-window";
+import { WeatherLayer } from "./weather-layer";
+import { currentSeason, seasonDetails, type Season } from "./seasons";
 
 type MediaKind = "mobile" | "web" | "responsive" | "desktop-app";
 type Project = {
@@ -23,6 +25,7 @@ type Project = {
   };
   mediaKind: MediaKind;
   media: {
+    cover?: string;
     desktop?: string;
     mobile?: string;
     app?: string;
@@ -41,7 +44,7 @@ const projects: Project[] = [
     tags: ["미니게임", "생맥주"],
     href: "https://kurimanjubeer.vercel.app/",
     mediaKind: "web",
-    media: { desktop: "/projects/kurimanju-beer.webp" },
+    media: { cover: "/projects/covers/kurimanju-beer.webp", desktop: "/projects/kurimanju-beer.webp" },
   },
   {
     id: "whitechrismas",
@@ -54,7 +57,7 @@ const projects: Project[] = [
     tags: ["Windows", "겨울", "눈", "Chiikawa 호환"],
     downloads: [{ label: "WhiteChrismas ZIP 다운로드", href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/whitechrismas-v0.2.24/WhiteChrismas.zip", filename: "WhiteChrismas.zip" }],
     mediaKind: "desktop-app",
-    media: { app: "/projects/whitechrismas-logo.png" },
+    media: { cover: "/projects/covers/whitechrismas.webp", app: "/projects/whitechrismas-logo.png" },
   },
   {
     id: "chiikawa-winter-v3",
@@ -154,6 +157,7 @@ const projects: Project[] = [
     href: "https://j-flowmark.vercel.app/",
     mediaKind: "responsive",
     media: {
+      cover: "/projects/covers/flowmark.webp",
       desktop: "/projects/flowmark.jpg",
       mobile: "/projects/flowmark-mobile.png",
     },
@@ -171,7 +175,7 @@ const projects: Project[] = [
     tags: ["Next.js", "Mobile First", "Interaction", "Utility"],
     href: "https://bap-p.vercel.app/",
     mediaKind: "mobile",
-    media: { mobile: "/projects/bap-mobile.jpg" },
+    media: { cover: "/projects/covers/bapp.webp", mobile: "/projects/bap-mobile.jpg" },
   },
   {
     id: "usagi",
@@ -186,7 +190,7 @@ const projects: Project[] = [
     tags: ["AI", "Mobile First", "Next.js", "Analysis"],
     href: "https://usagivico.vercel.app/",
     mediaKind: "mobile",
-    media: { mobile: "/projects/usagi-mobile.jpg" },
+    media: { cover: "/projects/covers/usagi.webp", mobile: "/projects/usagi-mobile.jpg" },
   },
   {
     id: "folder-tree",
@@ -232,6 +236,21 @@ function ArrowUpRight() {
 }
 
 function ProjectMedia({ project, modal = false }: { project: Project; modal?: boolean }) {
+  if (!modal && project.media.cover) {
+    return (
+      <div className="project-media">
+        <img
+          src={project.media.cover}
+          alt={`${project.title} 썸네일`}
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
+  }
+
   const desktop = project.media.desktop;
   const mobile = project.media.mobile;
   const app = project.media.app;
@@ -305,7 +324,16 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
 
 export default function Home() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [snow, setSnow] = useState<SnowState>({ mode: "ready", revision: 0, hasCover: false });
+  const [season, setSeason] = useState<Season | null>(null);
+  const [weather, setWeather] = useState<WeatherState>({ mode: "falling", revision: 0, hasCover: true });
+
+  useEffect(() => {
+    setSeason(currentSeason());
+  }, []);
+
+  useEffect(() => {
+    if (season) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", seasonDetails[season].background);
+  }, [season]);
   const routeInitializedRef = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
@@ -347,16 +375,22 @@ export default function Home() {
     };
   }, [selected]);
 
-  function toggleSnow() {
-    setSnow((current) => ({
+  function selectSeason(value: Season) {
+    if (value === season) return;
+    setSeason(value);
+    setWeather({ mode: "falling", revision: 0, hasCover: true });
+  }
+
+  function toggleWeather() {
+    setWeather((current) => ({
       ...current,
       mode: current.mode === "falling" ? "paused" : "falling",
       hasCover: true,
     }));
   }
 
-  function clearSnow() {
-    setSnow((current) => ({
+  function clearWeather() {
+    setWeather((current) => ({
       ...current,
       revision: current.revision + 1,
       hasCover: current.mode === "falling",
@@ -364,8 +398,10 @@ export default function Home() {
   }
 
   return (
-    <main className="play-site" data-snow={snow.mode}>
-      {snow.mode === "falling" && !selected && <Snowfall />}
+    <main className="play-site" data-season={season ?? "auto"} data-weather={weather.mode}>
+      {season && (
+        <WeatherLayer key={season} season={season} revision={weather.revision} running={weather.mode === "falling"} suspended={Boolean(selected)} />
+      )}
       <header className="play-header play-shell" id="top">
         <a className="play-brand" href="#top">hyeon-bit</a>
         <nav aria-label="주요 메뉴">
@@ -376,23 +412,18 @@ export default function Home() {
       </header>
 
       <section className="play-intro play-shell" aria-labelledby="play-title">
-        <SnowWindow snow={snow} onToggle={toggleSnow} onClear={clearSnow} />
-        <a className="play-intro-handle" href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
-        <h1 id="play-title">안녕하세요, 헤이현입니다.</h1>
-        <p>프론트엔드 개발자입니다. 해보고싶은 아이디어로 개발합니다!</p>
+        <SeasonWindow season={season} weather={weather} onSeason={selectSeason} onToggle={toggleWeather} onClear={clearWeather} />
+        <a className="play-intro-handle" data-weather-surface="text" href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
+        <h1 id="play-title" data-weather-surface="text">안녕하세요, 헤이현입니다.</h1>
+        <p data-weather-surface="text">프론트엔드 개발자입니다. 해보고싶은 아이디어로 개발합니다!</p>
       </section>
 
       <section className="play-projects play-shell" id="projects" aria-label="만든 게임과 앱">
         <div className="play-grid">
           {projects.map((project) => (
-              <article className={`play-card play-card-${project.id}`} id={`project-${project.id}`} key={project.id}>
-                {project.id === "kurimanju-beer" ? (
-                  <div className="play-window-tab" aria-hidden="true">
-                    <i /><i /><i />
-                    {snow.hasCover && <span key={snow.revision} className="play-snow-cap" />}
-                  </div>
-                ) : (
-                  snow.hasCover && <span key={snow.revision} className="play-snow-cap" aria-hidden="true" />
+              <article className={`play-card play-card-${project.id}`} id={`project-${project.id}`} data-weather-surface="frame" key={project.id}>
+                {project.id === "kurimanju-beer" && (
+                  <div className="play-window-tab" data-weather-surface="frame" aria-hidden="true"><i /><i /><i /></div>
                 )}
                 <button className="project-visual" type="button" onClick={() => setSelected(project)} aria-label={`${project.title} 상세 보기`}>
                   <ProjectMedia project={project} />

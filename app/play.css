@@ -1,12 +1,70 @@
 .play-site {
-  --play-background: #faf7f1;
-  --play-card: #f8fcfa;
-  --play-ink: #183d32;
-  --play-line: #56806e;
   --play-rose: #923f57;
-  --accent: var(--play-rose);
+  --play-background: #191d20;
+  --play-card: #272e31;
+  --play-ink: #f0f4f2;
+  --play-line: #748e87;
+  --play-link: #f1b4c8;
+  --play-muted: #b8c8c4;
+  --play-divider: #4a5d58;
+  --play-hover: #35423f;
+  --play-tab: #714454;
+  --play-window-dot: #f2b9ca;
+  --accent: var(--play-link);
   background: var(--play-background);
   color: var(--play-ink);
+}
+
+:is(.play-site[data-season="spring"], [data-initial-season="spring"] .play-site[data-season="auto"]) {
+  --play-background: #faf3e9;
+  --play-card: #fffaf5;
+  --play-ink: #43332e;
+  --play-line: #a17b78;
+  --play-link: #903a59;
+  --play-muted: #6e5650;
+  --play-divider: #e0ccc4;
+  --play-hover: #f5e7e4;
+  --play-tab: #efd0d5;
+  --play-window-dot: #a75c74;
+}
+
+:is(.play-site[data-season="summer"], [data-initial-season="summer"] .play-site[data-season="auto"]) {
+  --play-background: #f2f9fd;
+  --play-card: #f9fdff;
+  --play-ink: #213f55;
+  --play-line: #6c95aa;
+  --play-rose: #315c79;
+  --play-link: #2e5b79;
+  --play-muted: #4b6577;
+  --play-divider: #c9dfe9;
+  --play-hover: #e8f4fa;
+  --play-tab: #d6ebf7;
+  --play-window-dot: #588ba7;
+  background-image: radial-gradient(ellipse at 6% 0%, #fff4d8 0, transparent 46%), linear-gradient(#e3f3fd 0, transparent 630px);
+}
+
+:is(.play-site[data-season="autumn"], [data-initial-season="autumn"] .play-site[data-season="auto"]) {
+  --play-background: #f7f2f3;
+  --play-card: #fdfafb;
+  --play-ink: #433436;
+  --play-line: #9a7779;
+  --play-link: #833d4b;
+  --play-muted: #6e555b;
+  --play-divider: #e1cfd2;
+  --play-hover: #f0e4e6;
+  --play-tab: #efd5d9;
+  --play-window-dot: #a4545a;
+}
+
+.play-site .project-modal {
+  --accent: var(--play-rose);
+  color: #183d32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play-site,
+  .play-card,
+  .play-site .play-footer { transition: background-color .24s ease, color .24s ease, border-color .24s ease; }
 }
 
 .play-shell {
@@ -31,7 +89,7 @@
 .play-brand { font-size: clamp(26px, 4vw, 38px); font-weight: 850; letter-spacing: -.05em; }
 .play-nav-current { padding: 8px 14px; background: var(--play-rose); color: white; border-radius: 999px; }
 .play-intro { padding-block: clamp(24px, 5vw, 56px) 44px; text-align: center; }
-.play-intro-handle { display: inline-block; margin-bottom: 10px; color: var(--play-rose); font-weight: 700; }
+.play-intro-handle { display: inline-block; margin-bottom: 10px; color: var(--play-link); font-weight: 700; }
 .play-intro-handle:hover { text-decoration: underline; text-underline-offset: 4px; }
 .play-intro h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); line-height: 1.2; letter-spacing: -.045em; }
 .play-intro p { max-width: 46ch; margin: 12px auto 0; line-height: 1.6; font-size: clamp(14px, 2vw, 17px); word-break: keep-all; }
@@ -73,7 +131,7 @@
 }
 
 .play-actions button { border-color: transparent; }
-.play-actions a:hover, .play-actions button:hover { background: #e8f3ec; }
+.play-actions a:hover, .play-actions button:hover { background: var(--play-hover); }
 
 .play-card-kurimanju-beer {
   --play-window-stroke: 2px;
@@ -103,18 +161,18 @@
   border: var(--play-window-stroke) solid var(--play-line);
   border-bottom: 0;
   border-radius: 15px 15px 0 0;
-  background: #edcbd5;
+  background: var(--play-tab);
 }
 
-.play-window-tab i { width: 7px; height: 7px; border-radius: 50%; background: var(--play-rose); }
+.play-window-tab i { width: 7px; height: 7px; border-radius: 50%; background: var(--play-window-dot); }
 .play-window-tab i:last-child { background: var(--play-line); }
 .play-card-kurimanju-beer .play-card-copy h2 { font-size: clamp(28px, 4.3vw, 52px); }
-.play-card-kurimanju-beer .play-actions a { background: var(--play-rose); border-color: var(--play-rose); color: white; }
+.play-card-kurimanju-beer .play-actions a { background: var(--play-rose); border-color: var(--play-link); color: white; }
 .play-card-kurimanju-beer .play-actions a:hover { background: #783246; }
 .play-contact {
   margin-bottom: clamp(40px, 7vw, 84px);
   padding-top: clamp(24px, 4vw, 40px);
-  border-top: 1px solid #c6d8cf;
+  border-top: 1px solid var(--play-divider);
   scroll-margin-top: 24px;
 }
 
@@ -126,7 +184,7 @@
 
 .play-contact-primary {
   display: inline-block;
-  color: var(--play-rose);
+  color: var(--play-link);
   font-size: clamp(23px, 4vw, 36px);
   font-weight: 750;
   letter-spacing: -.035em;
@@ -140,7 +198,7 @@
   align-items: center;
   min-height: 44px;
   margin-top: 8px;
-  color: #52685e;
+  color: var(--play-muted);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -149,7 +207,7 @@
   display: block;
   min-height: 0;
   padding: 24px 0;
-  border-top: 1px solid #c6d8cf;
+  border-top: 1px solid var(--play-divider);
   background: var(--play-background);
   color: var(--play-ink);
   font-size: 14px;
