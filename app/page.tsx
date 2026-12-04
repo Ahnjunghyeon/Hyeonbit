@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { SeasonWindow, type WeatherState } from "./season-window";
 import { WeatherLayer } from "./weather-layer";
 import { currentSeason, seasonDetails, type Season } from "./seasons";
@@ -326,6 +327,7 @@ export default function Home() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [season, setSeason] = useState<Season | null>(null);
   const [weather, setWeather] = useState<WeatherState>({ mode: "falling", revision: 0, hasCover: true });
+  const seasonTransition = useRef<{ target: Season; view: ViewTransition } | null>(null);
 
   useEffect(() => {
     setSeason(currentSeason());
@@ -376,9 +378,42 @@ export default function Home() {
   }, [selected]);
 
   function selectSeason(value: Season) {
-    if (value === season) return;
-    setSeason(value);
-    setWeather({ mode: "falling", revision: 0, hasCover: true });
+    const pending = seasonTransition.current;
+    if (value === (pending?.target ?? season)) return;
+
+    pending?.view.skipTransition();
+    seasonTransition.current = null;
+    const root = document.documentElement;
+    if (value === season) {
+      root.classList.remove("season-transition");
+      return;
+    }
+
+    const applySeason = () => {
+      setSeason(value);
+      setWeather({ mode: "falling", revision: 0, hasCover: true });
+    };
+
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.remove("season-transition");
+      applySeason();
+      return;
+    }
+
+    root.classList.add("season-transition");
+    const view = document.startViewTransition(() => {
+      if (seasonTransition.current?.view === view) flushSync(applySeason);
+    });
+    seasonTransition.current = { target: value, view };
+
+    function finishTransition() {
+      if (seasonTransition.current?.view !== view) return;
+      seasonTransition.current = null;
+      root.classList.remove("season-transition");
+    }
+    // Skipping to a newer selection can reject ready while still reaching the final view.
+    void view.ready.catch(() => {});
+    void view.finished.then(finishTransition, finishTransition);
   }
 
   function toggleWeather() {

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { seasonDetails, seasonNames, type Season } from "./seasons";
 
+const seasons = Object.keys(seasonNames) as Season[];
+
 export type WeatherState = {
   mode: "falling" | "paused";
   revision: number;
@@ -44,7 +46,14 @@ export function SeasonWindow({ weather, season, onSeason, onToggle, onClear }: S
         )}
       </div>
       <div className="season-picker" role="group" aria-label="계절 선택">
-        {(Object.keys(seasonNames) as Season[]).map((value) => (
+        {season && (
+          <span
+            className="season-picker-indicator"
+            style={{ transform: `translateX(calc(${seasons.indexOf(season)} * (100% + var(--season-picker-gap))))` }}
+            aria-hidden="true"
+          />
+        )}
+        {seasons.map((value) => (
           <button
             key={value}
             type="button"

@@ -106,18 +106,33 @@
 
 
 .season-picker {
+  --season-picker-gap: 3px;
+  --season-picker-inset: 3px;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
+  gap: var(--season-picker-gap);
   max-width: 272px;
   margin: 0 auto 10px;
-  padding: 3px;
+  padding: var(--season-picker-inset);
   border: 1px solid var(--play-divider);
   border-radius: 14px;
   background: var(--play-card);
 }
 
+.season-picker-indicator {
+  position: absolute;
+  inset-block: var(--season-picker-inset);
+  inset-inline-start: var(--season-picker-inset);
+  width: calc((100% - 2 * var(--season-picker-inset) - 3 * var(--season-picker-gap)) / 4);
+  border: 1px solid var(--play-link);
+  border-radius: 10px;
+  background: var(--season-selected, var(--play-hover));
+  pointer-events: none;
+}
+
 .season-picker button {
+  position: relative;
   min-height: 44px;
   padding-inline: 4px;
   border: 1px solid transparent;
@@ -128,17 +143,52 @@
   font-size: 14px;
 }
 
-.season-picker button:hover { background: var(--play-hover); }
+.season-picker button:not([aria-pressed="true"]):hover { background: var(--play-hover); }
 .season-picker button:focus-visible {
   outline: 2px solid var(--play-link);
   outline-offset: -2px;
 }
 
 .season-picker button[aria-pressed="true"] {
-  border-color: var(--play-link);
-  background: var(--season-selected, var(--play-hover));
   color: var(--season-selected-ink, var(--play-link));
   font-weight: 750;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .season-picker-indicator {
+    transition: transform .40s cubic-bezier(.22, .76, .27, 1), background-color .28s ease, border-color .28s ease;
+  }
+
+  :root.season-transition .season-picker { view-transition-name: season-picker; }
+  :root.season-transition :is(.play-site, .play-card, .play-footer) { transition: none; }
+
+  :root.season-transition::view-transition { pointer-events: none; }
+
+  :root.season-transition::view-transition-group(root),
+  :root.season-transition::view-transition-group(season-picker) {
+    animation-duration: .84s;
+  }
+
+  :root.season-transition::view-transition-old(root),
+  :root.season-transition::view-transition-new(root),
+  :root.season-transition::view-transition-new(season-picker) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  :root.season-transition::view-transition-old(season-picker) { display: none; }
+
+  :root.season-transition::view-transition-new(root) {
+    mask-image: linear-gradient(to bottom, black 43%, transparent 57%);
+    mask-size: 100% 300%;
+    mask-repeat: no-repeat;
+    animation: reveal-next-season .84s cubic-bezier(.28, .55, .36, 1) both;
+  }
+
+  @keyframes reveal-next-season {
+    from { mask-position: 0 100%; }
+    to { mask-position: 0 0%; }
+  }
 }
 
 /* The summer controls use the same shapes with a translucent surface. */
