@@ -279,7 +279,6 @@ function createWeatherScene(canvas: HTMLCanvasElement, root: HTMLElement, season
   const runoff: Particle[] = [];
   let waterFlows = new WeakMap<WeatherSurface, ReturnType<typeof createSurfaceFlow>>();
   const spray = createWeatherSpray(season);
-  const preview = root.querySelector<HTMLElement>("#weather-preview-window");
 
   const settings = physics[season];
   const rain = season === "summer";
@@ -546,12 +545,6 @@ function createWeatherScene(canvas: HTMLCanvasElement, root: HTMLElement, season
   const observer = new ResizeObserver(remeasure);
   observer.observe(root);
   for (const element of root.querySelectorAll("[data-weather-surface]")) observer.observe(element);
-  const previewObserver = new MutationObserver(() => {
-    const surface = surfaces.find((candidate) => candidate.key === preview?.id);
-    if (preview?.dataset.closed === "true" && surface) clearSurface(surface, 0);
-    remeasure();
-  });
-  if (preview) previewObserver.observe(preview, { attributes: true, attributeFilter: ["data-closed"] });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("resize", remeasure);
   window.addEventListener("scroll", schedule, { passive: true });
@@ -580,7 +573,6 @@ function createWeatherScene(canvas: HTMLCanvasElement, root: HTMLElement, season
       destroyed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      previewObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", remeasure);
       window.removeEventListener("scroll", schedule);

@@ -23,31 +23,40 @@ export function SeasonWindow({ weather, season, onSeason, onToggle, onClear }: S
 
   return (
     <div className="intro-snow" role="group" aria-label="계절 체험">
-      <div className="season-picker" role="group" aria-label="계절 선택">
-        {(Object.keys(seasonNames) as Season[]).map((value) => (
-          <button key={value} type="button" aria-pressed={season === value} onClick={() => onSeason(value)}>
-            {seasonNames[value]}
-          </button>
-        ))}
-      </div>
       <div className="intro-snow-scene">
         <div
           className="intro-snow-window"
           id="weather-preview-window"
-          data-weather-surface="frame"
           data-closed={closed}
           aria-hidden="true"
-        >{details.icon}</div>
+        />
         {season && (
           <button
             className="intro-snow-close"
             type="button"
             aria-label={closed ? "체험 창 다시 열기" : "체험 창 닫기"}
+            aria-controls="weather-preview-window"
+            aria-expanded={!closed}
             onClick={() => setClosed((value) => !value)}
           >
             <span aria-hidden="true">{closed ? "+" : "×"}</span>
           </button>
         )}
+      </div>
+      <div className="season-picker" role="group" aria-label="계절 선택">
+        {(Object.keys(seasonNames) as Season[]).map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={season === value}
+            onClick={() => {
+              setClosed(false);
+              onSeason(value);
+            }}
+          >
+            {seasonNames[value]}
+          </button>
+        ))}
       </div>
       <div className="intro-snow-controls">
         <button className="intro-snow-action intro-snow-primary" type="button" onClick={onToggle}>
