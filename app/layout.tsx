@@ -6,8 +6,8 @@ import "./weather.css";
 import { seasonsByMonth } from "./seasons";
 
 export const metadata: Metadata = {
-  title: "hyeon-bit | 헤이현이 만든 게임과 앱",
-  description: "헤이현이 퇴근하고 만든 게임과 앱입니다.",
+  title: "hyeon-bit | workspace",
+  description: "@hey.hyeonnn - Portfolio",
   robots: { index: true, follow: true },
 };
 

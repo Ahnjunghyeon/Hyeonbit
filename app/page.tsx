@@ -405,7 +405,7 @@ export default function Home() {
       <header className="play-header play-shell" id="top">
         <a className="play-brand" href="#top">hyeon-bit</a>
         <nav aria-label="주요 메뉴">
-          <a className="play-nav-current" href="#projects">게임과 앱</a>
+          <a className="play-nav-current" href="#projects">앱</a>
           <a href="#contact">문의</a>
           <a href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
         </nav>
@@ -415,10 +415,10 @@ export default function Home() {
         <SeasonWindow season={season} weather={weather} onSeason={selectSeason} onToggle={toggleWeather} onClear={clearWeather} />
         <a className="play-intro-handle" data-weather-surface="text" href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a>
         <h1 id="play-title" data-weather-surface="text">안녕하세요, 헤이현입니다.</h1>
-        <p data-weather-surface="text">프론트엔드 개발자입니다. 해보고싶은 아이디어로 개발합니다!</p>
+        <p data-weather-surface="text">해보고싶은 아이디어로 개발합니다!</p>
       </section>
 
-      <section className="play-projects play-shell" id="projects" aria-label="만든 게임과 앱">
+      <section className="play-projects play-shell" id="projects" aria-label="만든 앱">
         <div className="play-grid">
           {projects.map((project) => (
               <article className={`play-card play-card-${project.id}`} id={`project-${project.id}`} data-weather-surface="frame" key={project.id}>
@@ -456,8 +456,8 @@ export default function Home() {
         <a className="play-contact-primary" href={instagramUrl} target="_blank" rel="noreferrer">
           Instagram {instagramHandle} <ArrowUpRight />
         </a>
-        <p>문의나 협업 제안은 인스타그램 DM으로 편하게 보내 주세요.</p>
-        <a className="play-contact-email" href="mailto:hyeonbit1271@gmail.com">hyeonbit1271@gmail.com</a>
+        <p>문의 혹은 제안은 인스타그램 DM으로 편하게 보내 주세요.</p>
+        <a className="play-contact-email" href="mailto:heyhyeon1271@gmail.com">heyhyeon1271@gmail.com</a>
       </section>
 
       <footer className="play-footer">
