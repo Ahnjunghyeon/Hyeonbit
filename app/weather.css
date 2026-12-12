@@ -192,17 +192,17 @@
 }
 
 /* The summer controls use the same shapes with a translucent surface. */
-.play-site[data-season="summer"] :is(.intro-snow-action, .play-nav-current, .play-card-kurimanju-beer .play-actions a) {
+.play-site[data-season="summer"] :is(.intro-snow-action, .play-nav-current, .play-card-featured .play-actions a:first-of-type) {
   background: linear-gradient(180deg, #ffffffa6, #e8f6ff30);
   border-color: #769aad;
   color: #213f55;
   box-shadow: inset 0 1px 0 #ffffffca;
 }
 
-.play-site[data-season="summer"] :is(.intro-snow-primary, .play-nav-current, .play-card-kurimanju-beer .play-actions a) {
+.play-site[data-season="summer"] :is(.intro-snow-primary, .play-nav-current, .play-card-featured .play-actions a:first-of-type) {
   background: linear-gradient(180deg, #f5fcffe0, #b4dceb9c);
 }
 
-.play-site[data-season="summer"] :is(.intro-snow-action, .play-nav-current, .play-card-kurimanju-beer .play-actions a):not(:disabled):hover {
+.play-site[data-season="summer"] :is(.intro-snow-action, .play-nav-current, .play-card-featured .play-actions a:first-of-type):not(:disabled):hover {
   background: linear-gradient(180deg, #fffffff0, #c8e6f2aa);
 }

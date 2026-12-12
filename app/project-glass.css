@@ -60,7 +60,7 @@
     0 10px 24px var(--project-glass-shadow);
 }
 
-.play-site .play-card-kurimanju-beer {
+.play-site .play-card-featured {
   --project-window-radius: 29px;
   --project-chrome-height: 36px;
   --project-window-inset: 20px;
@@ -114,7 +114,7 @@
     --project-window-inset: 8px;
   }
 
-  .play-site .play-card-kurimanju-beer {
+  .play-site .play-card-featured {
     --project-window-radius: 21px;
     --project-chrome-height: 28px;
     --project-window-inset: 12px;

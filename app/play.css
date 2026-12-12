@@ -149,7 +149,7 @@
 .play-actions button { border-color: transparent; }
 .play-actions a:hover, .play-actions button:hover { background: var(--play-hover); }
 
-.play-card-kurimanju-beer {
+.play-card-featured {
   --play-window-stroke: 2px;
   grid-column: 1 / -1;
   display: grid;
@@ -160,7 +160,7 @@
   border-width: var(--play-window-stroke);
 }
 
-.play-card.play-card-kurimanju-beer {
+.play-card.play-card-featured {
   border-top-right-radius: 0;
 }
 
@@ -182,9 +182,9 @@
 
 .play-window-tab i { width: 7px; height: 7px; border-radius: 50%; background: var(--play-window-dot); }
 .play-window-tab i:last-child { background: var(--play-line); }
-.play-card-kurimanju-beer .play-card-copy h2 { font-size: clamp(28px, 4.3vw, 52px); }
-.play-card-kurimanju-beer .play-actions a { background: var(--play-rose); border-color: var(--play-link); color: white; }
-.play-card-kurimanju-beer .play-actions a:hover { background: var(--play-primary-hover); }
+.play-card-featured .play-card-copy h2 { font-size: clamp(28px, 4.3vw, 52px); }
+.play-card-featured .play-actions a:first-of-type { background: var(--play-rose); border-color: var(--play-link); color: white; }
+.play-card-featured .play-actions a:first-of-type:hover { background: var(--play-primary-hover); }
 .play-contact {
   margin-bottom: clamp(40px, 7vw, 84px);
   padding-top: clamp(24px, 4vw, 40px);
@@ -243,21 +243,21 @@
   .play-projects { padding-bottom: 48px; }
   .play-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .play-card { padding: 12px; border-radius: 16px; }
-  .play-card-kurimanju-beer { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .play-card-featured { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .play-card-copy { padding-inline: 4px; }
   .play-card-copy h2 { overflow-wrap: anywhere; }
-  .play-card:not(.play-card-kurimanju-beer) { padding: 8px; }
-  .play-card:not(.play-card-kurimanju-beer) .play-card-copy h2 { font-size: clamp(15px, 3.4vw, 22px); }
-  .play-card:not(.play-card-kurimanju-beer) .play-card-copy p { margin-bottom: 10px; font-size: 13px; overflow-wrap: anywhere; }
-  .play-card:not(.play-card-kurimanju-beer) .play-actions { flex-direction: column; align-items: stretch; gap: 2px; }
-  .play-card:not(.play-card-kurimanju-beer) .play-actions a,
-  .play-card:not(.play-card-kurimanju-beer) .play-actions button {
+  .play-card:not(.play-card-featured) { padding: 8px; }
+  .play-card:not(.play-card-featured) .play-card-copy h2 { font-size: clamp(15px, 3.4vw, 22px); }
+  .play-card:not(.play-card-featured) .play-card-copy p { margin-bottom: 10px; font-size: 13px; overflow-wrap: anywhere; }
+  .play-card:not(.play-card-featured) .play-actions { flex-direction: column; align-items: stretch; gap: 2px; }
+  .play-card:not(.play-card-featured) .play-actions a,
+  .play-card:not(.play-card-featured) .play-actions button {
     padding-inline: 6px;
     font-size: 12px;
     text-align: center;
     overflow-wrap: anywhere;
   }
-  .play-card:not(.play-card-kurimanju-beer) .project-visual { border-radius: 10px; }
+  .play-card:not(.play-card-featured) .project-visual { border-radius: 10px; }
   .play-actions { gap: 8px; }
   .play-actions a { flex: 1 1 auto; }
   .play-actions button { flex: 0 0 auto; }

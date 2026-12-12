@@ -35,8 +35,23 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "kurimanju-beer",
+    id: "usagi-volume",
     number: "01",
+    title: "우사기 귀 볼륨 조절",
+    category: "WINDOWS DESKTOP APP",
+    summary: "우사기 귀를 위아래로 움직여 Windows 볼륨을 조절해 보세요.",
+    description: "바탕화면의 우사기 귀를 끌어 볼륨을 조절하는 Windows 64비트 앱입니다. 키보드 볼륨 키를 누르면 귀도 함께 움직이고, 볼륨이 100%에 도달하면 짧은 ‘뿌릿’ 동작을 볼 수 있습니다.",
+    detail: "ZIP을 모두 압축 해제한 뒤 폴더 안의 EXE를 실행해 주세요.",
+    tags: ["Windows", "볼륨 조절", "바탕화면 위젯"],
+    downloads: [
+      { label: "무설치판 다운로드", href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/Usagi-Volume-exe.zip", filename: "Usagi-Volume-exe.zip" },
+    ],
+    mediaKind: "desktop-app",
+    media: { cover: "/projects/covers/usagi-volume.webp" },
+  },
+  {
+    id: "kurimanju-beer",
+    number: "02",
     title: "쿠리만쥬의 생맥주 한 잔",
     category: "WEB GAME",
     summary: "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
@@ -49,7 +64,7 @@ const projects: Project[] = [
   },
   {
     id: "whitechrismas",
-    number: "02",
+    number: "03",
     title: "WhiteChrismas",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면과 창가에 내려앉는 포근한 겨울",
@@ -62,7 +77,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-winter-v3",
-    number: "03",
+    number: "04",
     title: "치이카와_겨울버전(WhiteChrismas 호환)",
     category: "WINDOWS DESKTOP APP",
     summary: "WhiteChrismas와 함께 즐기는 치이카와의 겨울",
@@ -75,7 +90,7 @@ const projects: Project[] = [
   },
   {
     id: "hyeonbit-rug",
-    number: "04",
+    number: "05",
     title: "현빗러그",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면 위에서 펼치는 나만의 검술",
@@ -88,7 +103,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-license",
-    number: "05",
+    number: "06",
     title: "치이카와 자격증 시험",
     category: "CHIIKAWA CERTIFICATE EXAM",
     summary: "치이카와 친구들과 함께하는 자격증 시험",
@@ -101,7 +116,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-windows",
-    number: "06",
+    number: "07",
     title: "치이카와 Windows 다운로드",
     category: "WINDOWS DESKTOP APP",
     summary: "WINDOWS용 바탕화면 치이카와 굿즈",
@@ -119,7 +134,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-assets",
-    number: "07",
+    number: "08",
     title: "치이카와 프롬프트",
     category: "AI APP BUILD GUIDE",
     summary: "Assets와 프롬프트로 바탕화면 캐릭터 앱 만들기",
@@ -133,7 +148,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-mac",
-    number: "08",
+    number: "09",
     title: "치이카와 Mac 다운로드(임시)",
     category: "MAC DESKTOP APP",
     summary: "Apple Silicon 맥에서 실행하는 치이카와 데스크톱 앱",
@@ -146,7 +161,7 @@ const projects: Project[] = [
   },
   {
     id: "flowmark",
-    number: "09",
+    number: "10",
     title: "Flowmark",
     category: "WEB + MOBILE",
     summary: "중요한 시장 흐름을 빠르게 확인하는 경제 뉴스 서비스",
@@ -165,7 +180,7 @@ const projects: Project[] = [
   },
   {
     id: "bap",
-    number: "10",
+    number: "11",
     title: "BAP.P",
     category: "MOBILE FIRST",
     summary: "밥 프레지던트 — 식사 선택을 더 재미있게 만드는 모바일 중심 서비스",
@@ -180,7 +195,7 @@ const projects: Project[] = [
   },
   {
     id: "usagi",
-    number: "11",
+    number: "12",
     title: "USAGI",
     category: "MOBILE FIRST",
     summary: "우리 사이의 기류를 해석하는 AI 관계 분석 서비스",
@@ -195,7 +210,7 @@ const projects: Project[] = [
   },
   {
     id: "folder-tree",
-    number: "12",
+    number: "13",
     title: "Folder Tree",
     category: "WEB ONLY",
     summary: "폴더의 구조만 빠르게 복제하는 웹 전용 도구",
@@ -210,7 +225,7 @@ const projects: Project[] = [
   },
   {
     id: "file-bowling",
-    number: "13",
+    number: "14",
     title: "File Bowling",
     category: "DESKTOP APP",
     summary: "바탕화면의 파일을 볼링처럼 날리는 Windows 설치형 프로그램",
@@ -237,7 +252,7 @@ function ArrowUpRight() {
 }
 
 function ProjectMedia({ project, modal = false }: { project: Project; modal?: boolean }) {
-  if (!modal && project.media.cover) {
+  if (project.media.cover && (!modal || project.id === "usagi-volume")) {
     return (
       <div className="project-media">
         <img
@@ -245,7 +260,7 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
           alt={`${project.title} 썸네일`}
           width={1280}
           height={800}
-          loading="lazy"
+          loading={project.id === "usagi-volume" ? "eager" : "lazy"}
           decoding="async"
         />
       </div>
@@ -455,9 +470,9 @@ export default function Home() {
 
       <section className="play-projects play-shell" id="projects" aria-label="만든 앱">
         <div className="play-grid">
-          {projects.map((project) => (
-              <article className={`play-card play-card-${project.id}`} id={`project-${project.id}`} data-weather-surface="frame" key={project.id}>
-                {project.id === "kurimanju-beer" && (
+          {projects.map((project, index) => (
+              <article className={`play-card play-card-${project.id}${index === 0 ? " play-card-featured" : ""}`} id={`project-${project.id}`} data-weather-surface="frame" key={project.id}>
+                {index === 0 && (
                   <div className="play-window-tab" data-weather-surface="frame" aria-hidden="true"><i /><i /><i /></div>
                 )}
                 <button className="project-visual" type="button" onClick={() => setSelected(project)} aria-label={`${project.title} 상세 보기`}>
@@ -470,7 +485,9 @@ export default function Home() {
                     {project.notionUrl ? (
                       <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
                     ) : project.downloads?.length ? (
-                      <a href={project.downloads[0].href} download={project.downloads[0].filename}>앱 ZIP 다운로드 ↓</a>
+                      <a href={project.downloads[0].href} download={project.downloads[0].filename}>
+                        {project.id === "usagi-volume" ? project.downloads[0].label : "앱 ZIP 다운로드"} ↓
+                      </a>
                     ) : project.href ? (
                       <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "웹에서 열기"} <ArrowUpRight /></a>
                     ) : project.download ? (
