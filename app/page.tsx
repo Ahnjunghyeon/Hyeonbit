@@ -69,6 +69,8 @@ const projects: Project[] = [
   {
     id: "whitechrismas",
     number: "03",
+
+    
     title: "WhiteChrismas",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면과 창가에 내려앉는 포근한 겨울",
