@@ -44,7 +44,11 @@ const projects: Project[] = [
     detail: "ZIP을 모두 압축 해제한 뒤 폴더 안의 EXE를 실행해 주세요.",
     tags: ["Windows", "볼륨 조절", "바탕화면 위젯"],
     downloads: [
-      { label: "무설치판 다운로드", href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/Usagi-Volume-exe.zip", filename: "Usagi-Volume-exe.zip" },
+      {
+        label: "무설치판 다운로드",
+        href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/usagi-volume-exe-V2.zip",
+        filename: "usagi-volume-exe-V2.zip",
+      },
     ],
     mediaKind: "desktop-app",
     media: { cover: "/projects/covers/usagi-volume.webp" },
