@@ -46,7 +46,7 @@ const projects: Project[] = [
     downloads: [
       {
         label: "무설치판 다운로드",
-        href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/usagi-volume-exe-V2.zip",
+        href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/Usagi-Volume-exe.zip",
         filename: "usagi-volume-exe-V2.zip",
       },
     ],
@@ -70,7 +70,7 @@ const projects: Project[] = [
     id: "whitechrismas",
     number: "03",
 
-    
+
     title: "WhiteChrismas",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면과 창가에 내려앉는 포근한 겨울",
