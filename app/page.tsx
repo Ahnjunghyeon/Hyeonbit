@@ -18,7 +18,7 @@ type Project = {
   tags: string[];
   href?: string;
   notionUrl?: string;
-  downloads?: { label: string; href: string; filename: string }[];
+  downloads?: { label: string; href: string; filename?: string }[];
   download?: {
     primary: string;
     zip?: string;
@@ -35,8 +35,24 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "usagi-volume",
+    id: "infinity-castle",
     number: "01",
+    title: "귀멸의 칼날 · Infinity Castle Launcher",
+    category: "WINDOWS DESKTOP APP",
+    summary: "내 바탕화면을 무한성으로 바꾸고 싶어서 만들었어요.",
+    description: "무한성 배경에 창호 모양 런처를 띄우고, 자주 쓰는 앱을 비파 소리와 함께 열 수 있어요.",
+    detail: "ZIP을 풀고 폴더 안의 Muhanseong.exe를 실행해 주세요.",
+    tags: ["Windows", "귀멸의 칼날", "바탕화면 런처"],
+    downloads: [{
+      label: "Windows 무설치 ZIP 다운로드",
+      href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/infinitycastle/Infinity.Castle.launcher.zip",
+    }],
+    mediaKind: "desktop-app",
+    media: { cover: "/projects/covers/infinity-castle.webp" },
+  },
+  {
+    id: "usagi-volume",
+    number: "02",
     title: "우사기 귀 볼륨 조절",
     category: "WINDOWS DESKTOP APP",
     summary: "우사기 귀를 위아래로 움직여 Windows 볼륨을 조절해 보세요.",
@@ -55,7 +71,7 @@ const projects: Project[] = [
   },
   {
     id: "kurimanju-beer",
-    number: "02",
+    number: "03",
     title: "쿠리만쥬의 생맥주 한 잔",
     category: "WEB GAME",
     summary: "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
@@ -68,7 +84,7 @@ const projects: Project[] = [
   },
   {
     id: "whitechrismas",
-    number: "03",
+    number: "04",
 
 
     title: "WhiteChrismas",
@@ -83,7 +99,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-winter-v3",
-    number: "04",
+    number: "05",
     title: "치이카와_겨울버전(WhiteChrismas 호환)",
     category: "WINDOWS DESKTOP APP",
     summary: "WhiteChrismas와 함께 즐기는 치이카와의 겨울",
@@ -96,7 +112,7 @@ const projects: Project[] = [
   },
   {
     id: "hyeonbit-rug",
-    number: "05",
+    number: "06",
     title: "현빗러그",
     category: "WINDOWS DESKTOP APP",
     summary: "바탕화면 위에서 펼치는 나만의 검술",
@@ -109,7 +125,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-license",
-    number: "06",
+    number: "07",
     title: "치이카와 자격증 시험",
     category: "CHIIKAWA CERTIFICATE EXAM",
     summary: "치이카와 친구들과 함께하는 자격증 시험",
@@ -122,7 +138,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-windows",
-    number: "07",
+    number: "08",
     title: "치이카와 Windows 다운로드",
     category: "WINDOWS DESKTOP APP",
     summary: "WINDOWS용 바탕화면 치이카와 굿즈",
@@ -140,7 +156,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-assets",
-    number: "08",
+    number: "09",
     title: "치이카와 프롬프트",
     category: "AI APP BUILD GUIDE",
     summary: "Assets와 프롬프트로 바탕화면 캐릭터 앱 만들기",
@@ -154,7 +170,7 @@ const projects: Project[] = [
   },
   {
     id: "chiikawa-mac",
-    number: "09",
+    number: "10",
     title: "치이카와 Mac 다운로드(임시)",
     category: "MAC DESKTOP APP",
     summary: "Apple Silicon 맥에서 실행하는 치이카와 데스크톱 앱",
@@ -167,7 +183,7 @@ const projects: Project[] = [
   },
   {
     id: "flowmark",
-    number: "10",
+    number: "11",
     title: "Flowmark",
     category: "WEB + MOBILE",
     summary: "중요한 시장 흐름을 빠르게 확인하는 경제 뉴스 서비스",
@@ -186,7 +202,7 @@ const projects: Project[] = [
   },
   {
     id: "bap",
-    number: "11",
+    number: "12",
     title: "BAP.P",
     category: "MOBILE FIRST",
     summary: "밥 프레지던트 — 식사 선택을 더 재미있게 만드는 모바일 중심 서비스",
@@ -201,7 +217,7 @@ const projects: Project[] = [
   },
   {
     id: "usagi",
-    number: "12",
+    number: "13",
     title: "USAGI",
     category: "MOBILE FIRST",
     summary: "우리 사이의 기류를 해석하는 AI 관계 분석 서비스",
@@ -216,7 +232,7 @@ const projects: Project[] = [
   },
   {
     id: "folder-tree",
-    number: "13",
+    number: "14",
     title: "Folder Tree",
     category: "WEB ONLY",
     summary: "폴더의 구조만 빠르게 복제하는 웹 전용 도구",
@@ -231,7 +247,7 @@ const projects: Project[] = [
   },
   {
     id: "file-bowling",
-    number: "14",
+    number: "15",
     title: "File Bowling",
     category: "DESKTOP APP",
     summary: "바탕화면의 파일을 볼링처럼 날리는 Windows 설치형 프로그램",
@@ -258,15 +274,16 @@ function ArrowUpRight() {
 }
 
 function ProjectMedia({ project, modal = false }: { project: Project; modal?: boolean }) {
-  if (project.media.cover && (!modal || project.id === "usagi-volume")) {
+  const isInfinityCastle = project.id === "infinity-castle";
+  if (project.media.cover && (!modal || project.id === "usagi-volume" || isInfinityCastle)) {
     return (
       <div className="project-media">
         <img
           src={project.media.cover}
           alt={`${project.title} 썸네일`}
           width={1280}
-          height={800}
-          loading={project.id === "usagi-volume" ? "eager" : "lazy"}
+          height={isInfinityCastle ? 720 : 800}
+          loading={isInfinityCastle ? "eager" : "lazy"}
           decoding="async"
         />
       </div>
@@ -492,7 +509,7 @@ export default function Home() {
                       <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
                     ) : project.downloads?.length ? (
                       <a href={project.downloads[0].href} download={project.downloads[0].filename}>
-                        {project.id === "usagi-volume" ? project.downloads[0].label : "앱 ZIP 다운로드"} ↓
+                        {(project.id === "usagi-volume" || project.id === "infinity-castle") ? project.downloads[0].label : "앱 ZIP 다운로드"} ↓
                       </a>
                     ) : project.href ? (
                       <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "웹에서 열기"} <ArrowUpRight /></a>
