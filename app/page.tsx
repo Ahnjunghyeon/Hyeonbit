@@ -34,22 +34,22 @@ type Project = {
 };
 
 const projects: Project[] = [
-  {
-    id: "infinity-castle",
-    number: "01",
-    title: "귀멸의 칼날 · Infinity Castle Launcher",
-    category: "WINDOWS DESKTOP APP",
-    summary: "내 바탕화면을 무한성으로 바꾸고 싶어서 만들었어요.",
-    description: "무한성 배경에 창호 모양 런처를 띄우고, 자주 쓰는 앱을 비파 소리와 함께 열 수 있어요.",
-    detail: "ZIP을 풀고 폴더 안의 Muhanseong.exe를 실행해 주세요.",
-    tags: ["Windows", "귀멸의 칼날", "바탕화면 런처"],
-    downloads: [{
-      label: "Windows 무설치 ZIP 다운로드",
-      href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/infinitycastle/Infinity.Castle.launcher.zip",
-    }],
-    mediaKind: "desktop-app",
-    media: { cover: "/projects/covers/infinity-castle.webp" },
-  },
+  // {
+  //   id: "infinity-castle",
+  //   number: "01",
+  //   title: "귀멸의 칼날 · Infinity Castle Launcher",
+  //   category: "WINDOWS DESKTOP APP",
+  //   summary: "내 바탕화면을 무한성으로 바꾸고 싶어서 만들었어요.",
+  //   description: "무한성 배경에 창호 모양 런처를 띄우고, 자주 쓰는 앱을 비파 소리와 함께 열 수 있어요.",
+  //   detail: "ZIP을 풀고 폴더 안의 Muhanseong.exe를 실행해 주세요.",
+  //   tags: ["Windows", "귀멸의 칼날", "바탕화면 런처"],
+  //   downloads: [{
+  //     label: "Windows 무설치 ZIP 다운로드",
+  //     href: "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/infinitycastle/Infinity.Castle.launcher.zip",
+  //   }],
+  //   mediaKind: "desktop-app",
+  //   media: { cover: "/projects/covers/infinity-castle.webp" },
+  // },
   {
     id: "usagi-volume",
     number: "02",
