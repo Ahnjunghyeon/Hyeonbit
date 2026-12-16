@@ -55,7 +55,7 @@ function draw() {
  inside.style.transform = 'scale(' + (.92 + .08 * arrival) + ')';
  line.style.transform = 'scaleX(' + p + ')';
  percent.textContent = String(Math.round(p * 100)).padStart(2, '0') + ' / 100';
- stepLabel.textContent = p < .42 ? '스크롤로 작업실 들어가기' : p < .78 ? '작업실로 들어가는 중' : '작업실';
+ stepLabel.textContent = p < .42 ? '스크롤로 작업실 들어가기' : p < .78 ? '작업실로 들어가는 중' : 'Workroom';
  if (distance > 1 && window.scrollY <= distance + height) document.dispatchEvent(new Event('weather-layout'));
 }
 function schedule() {
@@ -169,7 +169,7 @@ function selectSeason(next){
  season=next;
  document.documentElement.dataset.season=season;
  for(const button of seasonButtons) button.setAttribute('aria-pressed',String(button.dataset.season===season));
- $('.season-name').textContent=seasons[season].name + ' 작업실';
+ $('.season-name').textContent=season.charAt(0).toUpperCase() + season.slice(1);
  weatherScene=HyeonWeather.createWeatherScene(weatherCanvas, document.body, season);
  syncWeather();
 }

@@ -212,3 +212,5 @@ body main .eyebrow,body main .card .type,body main .description mark{color:var(-
 :root[data-season=spring]{--poster-ink:#a94d70}
 :root[data-season=summer]{--poster-ink:#006958}
 :root[data-season=winter]{--poster-ink:#1940de}
+
+.contact h2 .contact-handle{display:inline;min-height:0;border-bottom:0;font-size:clamp(34px,6.7vw,90px)}

@@ -219,6 +219,8 @@ body main .eyebrow,body main .card .type,body main .description mark{color:var(-
 :root[data-season=spring]{--poster-ink:#a94d70}
 :root[data-season=summer]{--poster-ink:#006958}
 :root[data-season=winter]{--poster-ink:#1940de}
+
+.contact h2 .contact-handle{display:inline;min-height:0;border-bottom:0;font-size:clamp(34px,6.7vw,90px)}
 </style>
 </head>
 <body><canvas class="play-weather-layer" aria-hidden="true"></canvas>
@@ -238,7 +240,7 @@ body main .eyebrow,body main .card .type,body main .description mark{color:var(-
    <nav aria-label="주요 메뉴"><a href="#work">작업 보기</a><a href="#contact">연락하기</a></nav>
   </header>
   
-  <div class="inside" aria-hidden="true"><p class="eyebrow">Heyhyeon · Projects</p><h2 id="portal-title" data-weather-surface="text">퇴근 후 작업실</h2><p class="last">제가 쓰고 싶은 앱과 작은 웹게임을 만듭니다.</p><div class="inside-previews"></div></div>
+  <div class="inside" aria-hidden="true"><p class="eyebrow">Heyhyeon · Projects</p><h2 id="portal-title" data-weather-surface="text">Workroom</h2><p class="last">IDEA</p><div class="inside-previews"></div></div>
   <div class="footline" aria-hidden="true"><span class="step">스크롤로 작업실 들어가기</span><div class="progress"><i></i></div><span class="percent">00 / 100</span></div>
  </section>
 </div>
@@ -251,7 +253,7 @@ body main .eyebrow,body main .card .type,body main .description mark{color:var(-
 <main id="work">
  <section class="wrap" aria-labelledby="work-title">
   <div class="archive-head">
-   <div><p class="eyebrow">Heyhyeon · Portfolio</p><h2 id="work-title" data-weather-surface="text">Workroom</h2><p class="description"><mark class="season-name"></mark>제가 쓰고 싶어서 만든 것들입니다.</p></div>
+   <div><p class="eyebrow">Heyhyeon · Portfolio</p><h2 id="work-title" data-weather-surface="text">Workroom</h2><p class="description"><mark class="season-name"></mark> | IDEA</p></div>
    <div class="filters" role="group" aria-label="프로젝트 종류">
     <button type="button" data-filter="all" aria-pressed="true">전체</button>
     <button type="button" data-filter="desktop" aria-pressed="false">바탕화면 앱</button>
@@ -261,9 +263,8 @@ body main .eyebrow,body main .card .type,body main .description mark{color:var(-
   <div class="grid" aria-label="프로젝트 목록"></div>
  </section>
  <footer class="contact" id="contact">
-  <div><p class="eyebrow">Contact</p><h2 id="contact-title" data-weather-surface="text">Say hello.</h2><p>만든 것들과 만드는 과정은 인스타그램에 올립니다.</p></div>
+  <div><p class="eyebrow">Contact</p><h2><a class="contact-handle" id="contact-title" data-weather-surface="text" href="https://www.instagram.com/hey.hyeonnn/" target="_blank" rel="noopener noreferrer">@Hey.hyeonnn</a></h2><p>연락은 메일 혹은 인스타그램 DM 부탁드리겠습니다.</p></div>
   <div class="contact-links">
-   <a href="https://www.instagram.com/hey.hyeonnn/" target="_blank" rel="noopener noreferrer">Instagram @hey.hyeonnn ↗</a>
    <a href="mailto:heyhyeon1271@gmail.com">heyhyeon1271@gmail.com ↗</a>
   </div>
  </footer>
@@ -334,7 +335,7 @@ function draw() {
  inside.style.transform = 'scale(' + (.92 + .08 * arrival) + ')';
  line.style.transform = 'scaleX(' + p + ')';
  percent.textContent = String(Math.round(p * 100)).padStart(2, '0') + ' / 100';
- stepLabel.textContent = p < .42 ? '스크롤로 작업실 들어가기' : p < .78 ? '작업실로 들어가는 중' : '작업실';
+ stepLabel.textContent = p < .42 ? '스크롤로 작업실 들어가기' : p < .78 ? '작업실로 들어가는 중' : 'Workroom';
  if (distance > 1 && window.scrollY <= distance + height) document.dispatchEvent(new Event('weather-layout'));
 }
 function schedule() {
@@ -448,7 +449,7 @@ function selectSeason(next){
  season=next;
  document.documentElement.dataset.season=season;
  for(const button of seasonButtons) button.setAttribute('aria-pressed',String(button.dataset.season===season));
- $('.season-name').textContent=seasons[season].name + ' 작업실';
+ $('.season-name').textContent=season.charAt(0).toUpperCase() + season.slice(1);
  weatherScene=HyeonWeather.createWeatherScene(weatherCanvas, document.body, season);
  syncWeather();
 }

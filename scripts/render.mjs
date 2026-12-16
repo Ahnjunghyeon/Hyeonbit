@@ -35,6 +35,6 @@ const replacements = {
   VIBE_CARD: await media('/media/vibe-coding.webp'),
 };
 const html = template.replace(/%%(CSS|WEATHER|APP|DESIGN_CARD|APP_CARD|VIBE_CARD)%%/g, (_, key) => replacements[key]).replace(/%%(DESIGN_CARD|APP_CARD|VIBE_CARD)%%/g, (_, key) => replacements[key]);
-const destination = standalone ? 'Heyhyeon-Poster-V10.html' : 'public/preview.html';
+const destination = standalone ? 'Heyhyeon-Poster-V11.html' : 'public/preview.html';
 await writeFile(join(root,destination), html);
 console.log('Created ' + destination);
