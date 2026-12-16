@@ -1,0 +1,229 @@
+[
+  {
+    "id": "infinity-castle",
+    "title": "무한성 런처",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "내 바탕화면을 무한성으로 바꾸고 싶어서 만들었어요.",
+    "description": "무한성 배경에 창호 모양 런처를 띄우고, 자주 쓰는 앱을 비파 소리와 함께 열 수 있어요.",
+    "image": "/media/infinity-castle.webp",
+    "url": null,
+    "guide": null
+  },
+  {
+    "id": "usagi-volume",
+    "title": "우사기 귀 볼륨 조절",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "우사기 귀를 위아래로 움직여 Windows 볼륨을 조절해 보세요.",
+    "description": "바탕화면의 우사기 귀를 끌어 볼륨을 조절하는 Windows 64비트 앱입니다. 키보드 볼륨 키를 누르면 귀도 함께 움직이고, 볼륨이 100%에 도달하면 짧은 ‘뿌릿’ 동작을 볼 수 있습니다.",
+    "image": "/media/usagi-volume.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "무설치판 다운로드",
+        "href": "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/Usagi-Volume-exe.zip",
+        "filename": "usagi-volume-exe-V2.zip"
+      }
+    ]
+  },
+  {
+    "id": "kurimanju-beer",
+    "title": "쿠리만쥬의 생맥주 한 잔",
+    "kind": "web",
+    "type": "WEB GAME",
+    "summary": "쿠리만쥬에게 생맥주 한 잔을 따라주세요.",
+    "description": "맥주를 따르고 거품을 올린 뒤 쿠리만쥬에게 잔을 건네는 웹 미니게임입니다.",
+    "image": "/media/kurimanju-beer.webp",
+    "url": "https://kurimanjubeer.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "whitechrismas",
+    "title": "WhiteChrismas",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "바탕화면과 창가에 내려앉는 포근한 겨울",
+    "description": "눈이 내리고 창 위에 쌓이는 Windows 데스크톱 앱입니다. 눈덩이와 눈사람, 겨울 장식으로 나만의 겨울을 꾸며보세요.",
+    "image": "/media/whitechrismas.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "WhiteChrismas ZIP 다운로드",
+        "href": "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/whitechrismas-v0.2.24/WhiteChrismas.zip",
+        "filename": "WhiteChrismas.zip"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-winter-v3",
+    "title": "치이카와 겨울버전",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "WhiteChrismas와 함께 즐기는 치이카와의 겨울",
+    "description": "바탕화면에서 움직이는 치이카와 친구들의 겨울버전입니다. WhiteChrismas를 함께 실행하면 겨울 장식과 상호작용합니다.",
+    "image": "/media/chiikawa-winter-v3.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "치이카와 겨울버전 ZIP 다운로드",
+        "href": "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/chiikawa-winter-v3-v0.6.8/Chiikawa_winter_v3.zip",
+        "filename": "Chiikawa_winter_v3.zip"
+      }
+    ]
+  },
+  {
+    "id": "hyeonbit-rug",
+    "title": "현빗러그",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "바탕화면 위에서 펼치는 나만의 검술",
+    "description": "러그를 잡아 옮기고, 다양한 호흡의 검기로 잘라보는 Windows 무설치 앱입니다.",
+    "image": "/media/hyeonbit-rug.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "Windows 무설치 ZIP 다운로드 · 약 171MB",
+        "href": "https://github.com/Ahnjunghyeon/Hyeonbitsub/releases/download/rug-v0.1.0/Hyeonbit-Rug.zip",
+        "filename": "Hyeonbit-Rug.zip"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-license",
+    "title": "치이카와 자격증 시험",
+    "kind": "web",
+    "type": "WEB APP",
+    "summary": "치이카와 친구들과 함께하는 자격증 시험",
+    "description": "치이카와 세계관으로 즐기는 제초 자격증 시험 웹앱입니다.",
+    "image": "/media/chiikawa-license.webp",
+    "url": "https://ckwl.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "chiikawa-windows",
+    "title": "치이카와 Windows",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "WINDOWS용 바탕화면 치이카와 굿즈",
+    "description": "치이카와·하치와레·우사기·모몽가가 캐릭터로 구성되어있습니다.",
+    "image": "/media/chiikawa-windows.webp",
+    "url": null,
+    "guide": "https://app.notion.com/p/Windows-3feb927d091c81079696fd0a07485589?source=copy_link",
+    "downloads": [
+      {
+        "label": "Windows 앱 ZIP 다운로드",
+        "href": "https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/Chiikawa/Chiikawa.v2.zip",
+        "filename": "Chiikawa.v2.zip"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-assets",
+    "title": "치이카와 프롬프트",
+    "kind": "web",
+    "type": "GUIDE",
+    "summary": "Assets와 프롬프트로 바탕화면 캐릭터 앱 만들기",
+    "description": "이미지 assets를 준비하고 GPT-ASTRA에 구현 프롬프트를 입력해 Windows 캐릭터 앱을 만드는 가이드입니다.",
+    "image": "/media/chiikawa-assets.webp",
+    "url": null,
+    "guide": "https://app.notion.com/p/GPT-ASTRA-Assets-3feb927d091c81ae926cd1e7b7d6deec?source=copy_link",
+    "downloads": [
+      {
+        "label": "Assets ZIP 다운로드",
+        "href": "/downloads/Chiikawa_Assets.zip",
+        "filename": "Chiikawa_Assets.zip"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-mac",
+    "title": "치이카와 Mac",
+    "kind": "desktop",
+    "type": "macOS",
+    "summary": "Apple Silicon 맥에서 실행하는 치이카와 데스크톱 앱",
+    "description": "Apple Silicon(arm64) Mac용 Chiikawa 앱입니다. macOS 13 이상에서 사용할 수 있습니다.",
+    "image": "/media/chiikawa-mac.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "Mac 앱 ZIP 다운로드",
+        "href": "/downloads/Chiikawa_Mac.zip",
+        "filename": "Chiikawa_Mac.zip",
+        "unavailable": true
+      }
+    ]
+  },
+  {
+    "id": "flowmark",
+    "title": "Flowmark",
+    "kind": "web",
+    "type": "WEB APP",
+    "summary": "중요한 시장 흐름을 빠르게 확인하는 경제 뉴스 서비스",
+    "description": "기존 NEWDAM을 리디자인해, 쏟아지는 경제 뉴스 속에서 지금 먼저 봐야 할 이슈와 관련 종목을 더 빠르게 파악할 수 있도록 만든 서비스입니다.",
+    "image": "/media/flowmark.webp",
+    "url": "https://j-flowmark.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "bap",
+    "title": "BAP.P",
+    "kind": "web",
+    "type": "WEB APP",
+    "summary": "밥 프레지던트 — 식사 선택을 더 재미있게 만드는 모바일 중심 서비스",
+    "description": "매번 반복되는 메뉴 고민을 조금 더 가볍고 재미있게 해결하기 위해 만든 서비스입니다.",
+    "image": "/media/bap.webp",
+    "url": "https://bap-p.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "usagi",
+    "title": "USAGI",
+    "kind": "web",
+    "type": "WEB APP",
+    "summary": "우리 사이의 기류를 해석하는 AI 관계 분석 서비스",
+    "description": "대화 데이터를 바탕으로 커뮤니케이션 패턴과 관계의 흐름을 리포트 형태로 보여주는 AI 기반 서비스입니다.",
+    "image": "/media/usagi.webp",
+    "url": "https://usagivico.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "folder-tree",
+    "title": "Folder Tree",
+    "kind": "web",
+    "type": "WEB APP",
+    "summary": "폴더의 구조만 빠르게 복제하는 웹 전용 도구",
+    "description": "기존 폴더 안의 파일은 제외하고 디렉터리 구조만 분석해 새로운 빈 폴더 구조로 만들어주는 서비스입니다.",
+    "image": "/media/folder-tree.webp",
+    "url": "https://foldertree99.vercel.app/",
+    "guide": null
+  },
+  {
+    "id": "file-bowling",
+    "title": "File Bowling",
+    "kind": "desktop",
+    "type": "WINDOWS",
+    "summary": "바탕화면의 파일을 볼링처럼 날리는 Windows 설치형 프로그램",
+    "description": "실제 파일 위치는 건드리지 않고, 데스크톱 위 아이콘을 물리 오브젝트처럼 굴려 잠깐의 재미를 주는 Windows용 인터랙티브 프로그램입니다.",
+    "image": "/media/file-bowling.webp",
+    "url": null,
+    "guide": null,
+    "downloads": [
+      {
+        "label": "Windows 설치파일 다운로드",
+        "href": "/downloads/File-Bowling-0.1.0-x64-setup.exe",
+        "filename": "File-Bowling-0.1.0-x64-setup.exe"
+      },
+      {
+        "label": "ZIP으로 받기",
+        "href": "/downloads/File-Bowling-0.1.0-x64-setup.zip",
+        "filename": "File-Bowling-0.1.0-x64-setup.zip"
+      }
+    ]
+  }
+]

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="헤이현의 퇴근 후 작업실. 바탕화면 앱, 웹게임, 일상의 도구.">
+<title>Heyhyeon — 사계절 작업실</title>
+<style>
+:root{--ink:#120f15;--soft:#1b161e;--paper:#f8ebdc;--muted:#c3afb0;--accent:#ffc098;--line:#f8ebdc30;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.65 "Noto Sans KR","Malgun Gothic",Arial,sans-serif}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{color:inherit;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+button:disabled{opacity:.45}
+::selection{background:var(--accent);color:var(--ink)}
+.eyebrow{margin:0;color:var(--accent);font-size:10px;letter-spacing:.23em;font-weight:700;text-transform:uppercase}
+.sequence{height:calc(100svh + clamp(460px,83svh,720px))}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#21171b}
+.room,.shade,.screen-fill,.inside{position:absolute;inset:0}
+.room{width:100%;height:100%;object-fit:cover;object-position:68% 52%;transform-origin:var(--origin-x,70%) var(--origin-y,52%);transform:translate3d(var(--move-x,0px),var(--move-y,0px),0) scale(var(--zoom,1));will-change:transform,opacity}
+.shade{background:linear-gradient(90deg,#160f18e8 0%,#180f17a6 32%,transparent 66%),linear-gradient(0deg,#130f17b3,transparent 26%,transparent 78%,#130f1766);pointer-events:none}
+.screen-fill{background:radial-gradient(ellipse at 53% 57%,#33202c 0,#17121d 53%,#110e17 95%);opacity:0;pointer-events:none}
+.topbar{position:absolute;inset:0 5.1% auto;z-index:4;height:clamp(67px,12svh,108px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:700 16px/1 Arial,sans-serif;letter-spacing:.20em}
+.logo b{color:var(--accent)}
+.topbar nav{display:flex;gap:clamp(18px,3vw,42px);font-size:13px}
+.topbar a{display:inline-flex;align-items:center;min-height:44px}
+.topbar a:hover,.entry:hover,.contact a:hover{color:var(--accent)}
+.hero{position:absolute;z-index:2;left:8%;top:43%;transform:translateY(-33%);width:min(48vw,650px)}
+.hero h1{margin:17px 0 20px;font-size:clamp(40px,6.1vw,94px);line-height:1.12;font-weight:700;letter-spacing:-.091em;word-break:keep-all}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p:not(.eyebrow){font-size:clamp(13px,1.25vw,17px);max-width:32ch;color:#f2d9ce;line-height:1.8;margin:0 0 19px;word-break:keep-all}
+.entry{display:inline-flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid #f4d4bb80;font-size:13px}
+.entry span{color:var(--accent)}
+.inside{z-index:1;display:grid;place-content:center;text-align:center;opacity:0;padding:0 6%;pointer-events:none}
+.inside p{margin:0}
+.inside h2{font:400 clamp(50px,10vw,146px)/1 Georgia,serif;letter-spacing:-.07em;margin:10px 0 14px}
+.inside-previews{display:flex;justify-content:center;gap:9px;margin:20px auto 0}
+.inside-previews img{width:clamp(60px,9vw,125px);aspect-ratio:1.55;object-fit:cover;border:1px solid #ffe6d557;border-radius:4px;box-shadow:0 4px 18px #110b1466}
+.inside .last{color:#d3bdc9;font-size:14px}
+.footline{position:absolute;z-index:4;inset:auto 5.1% 4.4%;display:flex;align-items:center;gap:15px;font-size:10px;letter-spacing:.17em;font-weight:700}
+.progress{height:1px;flex:1;background:var(--line)}
+.progress i{height:100%;background:var(--accent);display:block;transform-origin:left;transform:scaleX(0)}
+.footline span:last-child{text-align:right;min-width:58px}
+main{background:radial-gradient(ellipse at 78% 0,#2b1d28 0,transparent 46%),var(--ink)}
+.wrap{max-width:1440px;margin:auto;padding:clamp(82px,11vw,155px) 7%}
+#work,#contact{scroll-margin-top:0}
+.archive-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:37px}
+.archive-head h2,.contact h2{font:400 clamp(52px,8vw,109px)/.96 Georgia,serif;letter-spacing:-.075em;margin:12px 0 14px}
+.archive-head .description,.contact p:not(.eyebrow){color:var(--muted);margin:0;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:transparent;border:1px solid var(--line);padding:8px 15px;min-height:44px;border-radius:3px;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--paper);color:#211823;border-color:var(--paper)}
+.grid{display:grid;gap:32px 18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:block;min-width:0;text-align:left;border:0;padding:0;background:transparent}
+.card[hidden]{display:none}
+.cover{display:block;aspect-ratio:1.55;overflow:hidden;position:relative;background:#2b232d;border-radius:5px}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .42s ease}
+.card:hover .cover img{transform:scale(1.04)}
+.cover .arrow{position:absolute;right:11px;bottom:11px;display:grid;place-items:center;border-radius:50%;width:38px;height:38px;background:#180f1bd9;color:#ffe0ca}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:13px 0 2px}
+.card strong{font-size:clamp(15px,1.65vw,23px);line-height:1.25;letter-spacing:-.06em}
+.card .type{color:var(--accent);font-size:9px;letter-spacing:.1em;white-space:nowrap}
+.card .desc{display:block;color:var(--muted);font-size:13px;word-break:keep-all}
+.contact{border-top:1px solid var(--line);max-width:1440px;margin:auto;padding:clamp(65px,9vw,110px) 7%;display:flex;align-items:end;justify-content:space-between;gap:26px}
+.contact h2{font-size:clamp(47px,7vw,90px)}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.contact a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--line);font-size:14px}
+dialog{padding:0;border:1px solid #ead2c85c;background:#201821;color:var(--paper);border-radius:8px;width:min(610px,calc(100% - 30px));max-height:calc(100svh - 36px);overflow:auto}
+dialog::backdrop{background:#09070bd6;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-poster{display:block;width:100%;aspect-ratio:1.95;object-fit:cover}
+.dialog-copy{padding:25px 7% 30px}
+.dialog-copy h2{font-size:clamp(26px,4.5vw,39px);line-height:1.2;margin:8px 0;letter-spacing:-.06em}
+.dialog-copy p:not(.eyebrow){color:var(--muted);word-break:keep-all;margin:11px 0 19px}
+.dialog-links{display:flex;flex-wrap:wrap;gap:13px}
+.dialog-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);font-size:13px}
+.dialog-links a:first-child{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.close{position:absolute;right:10px;top:10px;border:1px solid var(--line);border-radius:50%;width:44px;height:44px;background:#171119ee;font-size:22px;line-height:1}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-head{align-items:start;flex-direction:column}}
+@media(max-width:580px){
+ .sequence{height:calc(100svh + 490px)}
+ .topbar{inset-inline:6%}
+ .room{object-position:56% center}
+ .shade{background:linear-gradient(0deg,#120e16e8 0,#160f1880 40%,transparent 69%,#160f1870)}
+ .hero{left:7%;right:7%;width:auto;top:auto;bottom:14%;transform:none}
+ .hero h1{font-size:clamp(39px,10vw,57px);margin:12px 0 11px}
+ .hero p:not(.eyebrow){margin-bottom:9px}
+ .wrap{padding-inline:6%}
+ .grid{gap:26px 12px}
+ .card .row{display:block}
+ .card .type{display:block;margin-top:3px}
+ .contact{display:block;padding-inline:6%}
+ .contact-links{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .sequence{height:auto}
+ .scene{position:relative}
+ .cover img{transition:none}
+}
+:root{--season-color:#cee7ff;--season-glow:#688ba9;--season-ambient:#314756;--season-hover:#172333}
+:root[data-season=spring]{--season-color:#ffc3d9;--season-glow:#ba6083;--season-ambient:#533145;--season-hover:#2e1926}
+:root[data-season=summer]{--season-color:#b5eee9;--season-glow:#478b9a;--season-ambient:#21454b;--season-hover:#14282d}
+:root[data-season=autumn]{--season-color:#ffc184;--season-glow:#c57b42;--season-ambient:#553522;--season-hover:#322018}
+.scene{--accent:var(--season-color)}
+.season-light{position:absolute;inset:0;pointer-events:none;background:var(--season-glow);mix-blend-mode:soft-light;opacity:.28;transition:background .35s}
+.season-light::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 30%,var(--season-glow),transparent 75%);mix-blend-mode:screen;opacity:.28}
+main,.screen-fill{background:radial-gradient(ellipse at 78% 0,var(--season-ambient),transparent 58%),var(--ink)}
+main .eyebrow,.archive-head .description mark{color:var(--season-color)}
+.archive-head .description mark{background:none;margin-right:8px}
+.card .type{color:var(--season-color)}
+.filters button[aria-pressed=true]{background:var(--season-color);border-color:var(--season-color)}
+
+.play-weather-layer{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.play-weather-layer[data-suspended=true]{visibility:hidden}
+.hero h1 span{display:block}
+/* Full-bleed workroom. Typography and controls sit over the photograph. */
+.scene{background:radial-gradient(ellipse at 72% 26%,#422a35,transparent 58%),#18121c}
+.shade{background:linear-gradient(90deg,#121018cf 0%,#13101a83 24%,transparent 65%),linear-gradient(0deg,#151018d6,transparent 25%,transparent 77%,#15101870)}
+.hero{top:43%;left:7%;width:min(52%,680px);transform:translateY(-30%)}
+.hero h1{font-size:clamp(34px,5.2vw,83px);letter-spacing:-.075em;margin:17px 0 17px}
+.hero p:not(.eyebrow){color:#dfc8d0;font-size:clamp(13px,1.12vw,16px)}
+.hero .entry{border:1px solid var(--line);padding:0 14px;border-radius:5px}
+.footline{bottom:clamp(77px,10svh,109px)}
+.scene{--accent:var(--season-color)}
+.archive-head h2{font-size:clamp(44px,8vw,106px)}
+/* Subgrid keeps each item row on a shared baseline at every column count. */
+.grid{gap:0 clamp(12px,1.8vw,24px)}
+.card{appearance:none;display:grid;grid-template-rows:auto auto 2.5em 1fr;align-content:start;align-items:start;align-self:stretch;min-width:0}
+.cover{width:100%;margin-bottom:10px}
+.card .type{display:block;min-width:0;white-space:normal;line-height:1.5;letter-spacing:.085em;margin:0 0 4px}
+.card strong{display:block;overflow-wrap:anywhere;word-break:keep-all;line-height:1.3;margin:0 0 6px}
+.card .desc{line-height:1.56;margin:0;padding:0 0 clamp(22px,3vw,38px)}
+@supports(grid-template-rows:subgrid){
+ .card{grid-row:span 4;grid-template-rows:subgrid}
+}
+@supports not (grid-template-rows:subgrid){
+ .card strong{min-height:2.5em}
+}
+/* One weather dock, available throughout the page. */
+.weather-dock{position:fixed;right:max(env(safe-area-inset-right,0px),5.1%);bottom:calc(max(env(safe-area-inset-bottom,0px),10px) + 5px);z-index:6;display:flex;align-items:center;gap:6px;padding:5px;border:1px solid #fff2e639;border-radius:14px;background:#1d1620ef;box-shadow:0 9px 32px #0a070a70;backdrop-filter:blur(14px)}
+.weather-dock .season-picker,.weather-dock .season-tools{position:static;display:flex;align-items:center;gap:2px;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.weather-dock .season-tools{border-left:1px solid var(--line);padding-left:6px}
+.weather-dock button{border:0;background:transparent;min-width:44px;min-height:44px;height:44px;padding:0 9px;border-radius:9px;font-size:12px;white-space:nowrap}
+.weather-dock .season-picker button[aria-pressed=true]{background:var(--season-color);color:#1a121b}
+.weather-dock button:hover:not([aria-pressed=true]){background:#fff1e820}
+.weather-dock button:focus-visible{outline-offset:-2px}
+body:has(dialog[open]) .weather-dock{visibility:hidden}
+.contact{padding-bottom:max(110px,8vw)}
+@media(max-width:700px){
+ .sequence{height:calc(100svh + 430px)}
+ .scene{background:radial-gradient(ellipse at 80% 30%,#3a2839,transparent 56%),#17121b}
+ .hero{left:7%;right:7%;width:auto;top:auto;bottom:clamp(107px,18svh,172px);transform:none}
+ .hero h1{font-size:clamp(32px,8.7vw,65px);line-height:1.13;letter-spacing:-.073em;margin:7px 0 9px}
+ .hero p:not(.eyebrow){font-size:13px;margin:0 0 9px}
+ .hero .entry{min-height:40px}
+ .shade{background:linear-gradient(0deg,#130f18f0 0%,#130f18b8 24%,#130f183a 56%,#130f1826 78%,#130f1870)}
+ .topbar{inset-inline:6%;height:clamp(54px,9svh,76px)}
+ .topbar nav{gap:15px;font-size:12px}
+ .weather-dock{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px)}
+ .footline{bottom:76px}
+ .inside h2{font-size:clamp(43px,11vw,75px)}
+}
+@media(max-width:700px) and (max-height:690px){
+ .hero{bottom:99px}
+ .hero p:not(.eyebrow){display:none}
+ .hero h1{font-size:clamp(28px,7.4vw,48px)}
+ .footline{bottom:70px}
+}
+@media(max-width:400px){.card strong{font-size:14px}.card .desc{font-size:12px}}
+ 
+:root{--ink:#fbeedc;--paper:#101010;--line:#16131036;--muted:#554e43;--accent:#c92d12;color-scheme:light}
+body .scene,body main,body dialog{background:#fbeedc;--accent:#cb270d}
+.scene .shade,.scene .season-light,.scene .screen-fill,.scene .hero{display:none}
+.scene .topbar{height:9svh;border:0;color:#111;inset-inline:3%}
+.scene .logo{font:bold 21px Arial;letter-spacing:-1.3px}
+.logo:before{content:'✱';margin-right:9px;color:#eb3011}
+.scene .footline{bottom:4%;left:3%;right:auto;width:30%;letter-spacing:.04em}
+.progress{background:#1113}.progress i{background:#ee320d}
+.scene .inside .last{color:#483b31}
+.inside h2,.archive-head h2,.contact h2{font-family:Arial,sans-serif!important;font-weight:900!important;letter-spacing:-.08em}
+body .weather-dock{background:#111;color:#fff9ed;box-shadow:0 4px 14px #20120424;border-radius:30px;right:3%}
+.weather-dock button{border-radius:22px}
+main .eyebrow,main .card .type,main .description mark,.archive-head .description mark{color:#bf290f}
+.filters button{border-radius:30px}.filters button[aria-pressed=true]{background:#111;color:#fff5e5;border-color:#111}
+ .art{position:absolute;inset:8% 0 11%}
+.poster-content,.poster-sticker,.browser-hi{position:absolute;inset:0}
+.poster-sticker{background:center/contain no-repeat;pointer-events:none}
+.poster-title{position:absolute;top:50%;left:50%;margin:0;width:max-content;color:var(--poster-ink);font:900 160px/1 "Arial Black",Arial,sans-serif;letter-spacing:-.025em;transform:translate(-50%,-50%) scale(var(--title-x,1),var(--title-y,1))}
+.design-card{inset:62% auto auto 12%;width:20%;height:34%;background-image:url(/media/design.webp)}
+.app-card{inset:36% 10% auto auto;width:17%;height:46%;background-image:url(/media/app.webp)}
+@media(max-aspect-ratio:1/1){
+.art{inset:12% 0 21%}
+.design-card{inset:68% auto auto 6%;width:36%;height:27%}
+.app-card{inset:42% 4% auto auto;width:29%;height:33%}
+.scene .footline{bottom:15%;width:90%;left:5%}
+body .weather-dock{left:50%;right:auto;transform:translateX(-50%);width:max-content}
+.scene .topbar{inset-inline:5%}
+}
+@media(max-height:560px){.scene .footline{display:none}.art{inset:10% 0 19%}}
+ .inside #portal-title{font-size:clamp(32px,7vw,108px);line-height:1.3} 
+.browser-hi{background:none!important;opacity:0;pointer-events:none}
+.browser-hi img{position:absolute;left:11.3%;top:7.3%;width:23.7%;height:27.1%;object-fit:fill}
+@media(max-aspect-ratio:1/1){.browser-hi img{left:4.2%;top:10.3%;width:40.7%;height:22.3%}}
+:root{--page:#fbeedc;--page-ink:#101010;--page-accent:#b82b12;--page-muted:#554e43;}
+:root[data-season=spring]{--page:#faeaf0;--page-ink:#451a37;--page-accent:#952857;--page-muted:#68465b;}
+:root[data-season=summer]{--page:#deefe9;--page-ink:#0d3633;--page-accent:#006158;--page-muted:#36544e;}
+:root[data-season=winter]{--page:#e7effa;--page-ink:#192e51;--page-accent:#28568d;--page-muted:#405473;}
+:root[data-season]{--ink:var(--page);--paper:var(--page-ink);--muted:var(--page-muted);--accent:var(--page-accent)}
+body,body .scene,body main,body dialog{background:var(--page);color:var(--page-ink);--accent:var(--page-accent);transition:background-color .45s,color .45s}
+body .scene .topbar,body .scene .inside .last{color:var(--page-ink)}
+body main .eyebrow,body main .card .type,body main .description mark{color:var(--page-accent)}
+
+:root{--poster-ink:#101010}
+:root[data-season=spring]{--poster-ink:#a94d70}
+:root[data-season=summer]{--poster-ink:#006958}
+:root[data-season=winter]{--poster-ink:#1940de}
+</style>
+</head>
+<body><canvas class="play-weather-layer" aria-hidden="true"></canvas>
+<div class="sequence" id="top">
+ <section class="scene" aria-labelledby="intro-title">
+  <div class="art">
+   <div class="poster-content">
+    <h1 id="intro-title" class="poster-title" data-weather-surface="text">HEYHYEON</h1>
+    <div class="poster-sticker design-card" aria-hidden="true"></div>
+    <div class="poster-sticker app-card" aria-hidden="true"></div>
+   </div>
+   <div class="browser-hi" aria-hidden="true"><img alt="" src="/media/vibe-coding.webp"></div>
+  </div>
+  <div class="season-light" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><div class="screen-fill" aria-hidden="true"></div>
+  <header class="topbar">
+   <a class="logo" href="#top">Heyhyeon<b>.</b></a>
+   <nav aria-label="주요 메뉴"><a href="#work">작업 보기</a><a href="#contact">연락하기</a></nav>
+  </header>
+  
+  <div class="inside" aria-hidden="true"><p class="eyebrow">Heyhyeon · Projects</p><h2 id="portal-title" data-weather-surface="text">퇴근 후 작업실</h2><p class="last">제가 쓰고 싶은 앱과 작은 웹게임을 만듭니다.</p><div class="inside-previews"></div></div>
+  <div class="footline" aria-hidden="true"><span class="step">스크롤로 작업실 들어가기</span><div class="progress"><i></i></div><span class="percent">00 / 100</span></div>
+ </section>
+</div>
+<aside class="weather-dock" aria-label="작업실 날씨"><div class="season-picker" role="group" aria-label="작업실 계절 선택">
+<button type="button" data-season="spring" aria-pressed="false">봄</button>
+<button type="button" data-season="summer" aria-pressed="false">여름</button>
+<button type="button" data-season="autumn" aria-pressed="false">가을</button>
+<button type="button" data-season="winter" aria-pressed="false">겨울</button>
+</div><div class="season-tools"><button type="button" class="weather-toggle">날씨 멈추기</button><button type="button" class="weather-clear">쌓인 날씨 치우기</button></div></aside>
+<main id="work">
+ <section class="wrap" aria-labelledby="work-title">
+  <div class="archive-head">
+   <div><p class="eyebrow">Heyhyeon · Portfolio</p><h2 id="work-title" data-weather-surface="text">Workroom</h2><p class="description"><mark class="season-name"></mark>제가 쓰고 싶어서 만든 것들입니다.</p></div>
+   <div class="filters" role="group" aria-label="프로젝트 종류">
+    <button type="button" data-filter="all" aria-pressed="true">전체</button>
+    <button type="button" data-filter="desktop" aria-pressed="false">바탕화면 앱</button>
+    <button type="button" data-filter="web" aria-pressed="false">웹·게임</button>
+   </div>
+  </div>
+  <div class="grid" aria-label="프로젝트 목록"></div>
+ </section>
+ <footer class="contact" id="contact">
+  <div><p class="eyebrow">Contact</p><h2 id="contact-title" data-weather-surface="text">Say hello.</h2><p>만든 것들과 만드는 과정은 인스타그램에 올립니다.</p></div>
+  <div class="contact-links">
+   <a href="https://www.instagram.com/hey.hyeonnn/" target="_blank" rel="noopener noreferrer">Instagram @hey.hyeonnn ↗</a>
+   <a href="mailto:heyhyeon1271@gmail.com">heyhyeon1271@gmail.com ↗</a>
+  </div>
+ </footer>
+</main>
+<dialog id="details" aria-labelledby="detail-title">
+ <button type="button" class="close" aria-label="닫기" autofocus>×</button>
+ <img class="dialog-poster" alt="">
+ <div class="dialog-copy">
+  <p class="eyebrow detail-type"></p><h2 id="detail-title"></h2><p class="detail-text"></p><div class="dialog-links"></div>
+ </div>
+</dialog>
+<script>"use client";var HyeonWeather=(()=>{var ue=Object.defineProperty;var Le=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var Ye=Object.prototype.hasOwnProperty;var Ie=(e,n)=>{for(var o in n)ue(e,o,{get:n[o],enumerable:!0})},Ne=(e,n,o,p)=>{if(n&&typeof n=="object"||typeof n=="function")for(let s of He(n))!Ye.call(e,s)&&s!==o&&ue(e,s,{get:()=>n[s],enumerable:!(p=Le(n,s))||p.enumerable});return e};var ze=e=>Ne(ue({},"__esModule",{value:!0}),e);var Ze={};Ie(Ze,{createWeatherScene:()=>Ve});var Oe=["#f5abc2","#f8c3d3","#eca1bb","#f5d0dc"],Xe=["#d7833f","#bc514b","#dca044","#a95742"],ye,we,qe="#576f7f3d",Be="#ffffffa6";function ve(e,n,o,p,s,t){let c=t?.62:1,a=t?-.35:0;e.moveTo(n-p*c+a,o-s*c),e.lineTo(n+a,o)}function _e(e,n,o,p){e.lineCap="round",e.strokeStyle=qe,e.lineWidth=p,e.stroke(n),e.strokeStyle=Be,e.lineWidth=Math.max(.48,p*.45),e.stroke(o)}function me(){let e=new Map;return{add(n,o,p,s,t,c=1){let a=t>1.25,r=Math.min(4,Math.max(1,Math.round(c*4))),d=r*2+Number(a),h=e.get(d);h||(h={body:new Path2D,shine:new Path2D,width:a?1.6:1,opacity:r/4},e.set(d,h)),ve(h.body,n,o,p,s,!1),ve(h.shine,n,o,p,s,!0)},paint(n){for(let{body:o,shine:p,width:s,opacity:t}of e.values())n.globalAlpha=t,_e(n,o,p,s);n.globalAlpha=1}}}function ge(e,n){let o=me();for(let{x:p,y:s,radius:t,wind:c,speed:a}of n)o.add(p,s,c*.048,a*.048,t);o.paint(e)}function oe(e,n,o,p,s,t,c,a=1){if(n==="winter"){e.fillStyle="#f9fdff",e.beginPath(),e.arc(o,p,s,0,2*Math.PI),e.fill();return}e.save(),e.translate(o,p),e.rotate(t),e.scale(s*a,s),e.lineCap="round",e.lineJoin="round",n==="spring"?(ye??(ye=new Path2D("M0 .94 C-.85 .64 -1.12 -.38 -.53 -.94 Q-.25 -.97 0 -.58 Q.22 -.98 .59 -.91 C1.11 -.36 .86 .59 0 .94 Z")),e.fillStyle=Oe[c],e.fill(ye),e.strokeStyle="#fff2f8b0",e.lineWidth=.1,e.beginPath(),e.moveTo(0,.77),e.quadraticCurveTo(.16,.13,-.04,-.54),e.stroke()):(we??(we=new Path2D("M0 .83 L-.35 .76 -.28 .49 -.87 .49 -.78 .26 -1 -.13 -.56 .02 -.61 -.27 -.32 -.09 -.19 -.59 -.08 -.46 .04 -1 .25 -.43 .34 -.57 .44 -.12 .7 -.31 .66 -.05 1 -.1 .8 .29 .89 .46 .38 .48 .43 .73 .2 .71 .08 .84 Z")),e.fillStyle=Xe[c],e.fill(we),e.strokeStyle="#783929aa",e.lineWidth=.07,e.beginPath(),e.moveTo(.05,.99),e.quadraticCurveTo(.13,.59,.06,-.79),e.moveTo(.13,.55),e.lineTo(-.62,.2),e.moveTo(.13,.52),e.lineTo(.66,.19),e.stroke()),e.restore()}function Se(e){let n=[],o=e==="summer",p=e==="spring"||e==="autumn";return{scatter(s,t,c,a,r=0,d="drain"){if(n.length>=165||s<0||s>innerWidth||t<-10||t>innerHeight)return;let h=d==="splash",i=o&&d==="sweep",l=e==="winter"&&d==="sweep",M=a*(l?50+Math.random()*125:95+Math.random()*220),m=i?M:(Math.random()-.5)*(h?115:16),w=i?(Math.random()-.5)*7:h?-20-Math.random()*55:95+Math.random()*85;n.push({x:s,y:t,variant:r,sideways:i,vx:o?m:M+(Math.random()-.5)*105,vy:o?w:l?-18-Math.random()*58:a===0?Math.random()*34:-38-Math.random()*130,radius:o?Math.min(2.2,.95+c*.24):l?Math.min(2.6,.6+c*.23+Math.random()*.85):p?c:Math.min(3.9,.85+c*.28+Math.random()*1.35),angle:Math.random()*Math.PI,age:0,life:i?.24+Math.random()*.16:h?.2:.38+Math.random()*.4})},paint(s,t){let c=o&&n.length?me():void 0;for(let a=n.length-1;a>=0;a--){let r=n[a];if(r.age+=t,r.age>=r.life){n.splice(a,1);continue}r.x+=r.vx*t,r.y+=r.vy*t,r.sideways?r.vx*=Math.exp(-3.5*t):r.vy+=(p?235:415)*t;let d=Math.min(1,(1-r.age/r.life)*2);if(o){let h=Math.atan2(r.vx,r.sideways?r.vy:Math.max(50,r.vy)),i=r.sideways?Math.max(5,Math.abs(r.vx)*.055):Math.max(3,Math.min(21,r.vy*.065));c?.add(r.x,r.y,Math.sin(h)*i,Math.cos(h)*i,r.radius,d)}else s.globalAlpha=d,oe(s,e,r.x,r.y,r.radius,r.angle+r.age*8,r.variant,.35+.65*Math.abs(Math.cos(r.angle+r.age*5)))}return c?.paint(s),s.globalAlpha=1,n.length>0},reset(){n.length=0}}}function Ue(e,n){let o=e.getBoundingClientRect(),p=getComputedStyle(e),s=i=>{let[l,M=l]=i.split(" ");return[Math.min(o.width/2,parseFloat(l)||0),Math.min(o.height/2,parseFloat(M)||0)]},[t,c]=s(p.borderTopLeftRadius),[a,r]=s(p.borderTopRightRadius),d=e.querySelector(":scope > .play-window-tab")?.getBoundingClientRect(),h=Float32Array.from({length:Math.ceil(o.width/2)},(i,l)=>{let M=(l+.5)*2,m=o.left+M;if(d&&m>=d.left&&m<=d.right)return NaN;let w=Math.max(0,o.width-M);return M<t?Pe(M,t,c):w<a?Pe(w,a,r):0});return{key:n,edge:h,left:o.left+scrollX,top:o.top+scrollY,cover:new Float32Array(h.length),pieces:[],kind:"frame",limit:11,blocksLeftRainRunoff:e.classList.contains("play-window-tab")}}function Pe(e,n,o){return o*(1-Math.sqrt(1-(1-e/n)**2))}function $e(e,n,o){let p=e.firstChild;if(!(p instanceof Text))return[];let s=getComputedStyle(e),t=`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,c=new Map,a=document.createRange(),r=0;for(let d of p.data){let h=r;if(r+=d.length,!d.trim())continue;a.setStart(p,h),a.setEnd(p,r);let i=a.getBoundingClientRect(),l=Math.round(i.top),M=c.get(l)??{start:h,glyphs:[]};M.glyphs.push({value:d,rect:i}),c.set(l,M)}return Array.from(c.values(),({start:d,glyphs:h})=>{let i=Math.floor(h[0].rect.left)-2,l=Math.ceil(h[h.length-1].rect.right)+2,M=Math.floor(h[0].rect.top)-2;o.canvas.width=Math.max(1,l-i),o.canvas.height=Math.ceil(h[0].rect.height)+4,o.font=t;let m=s.transform==="none"?new DOMMatrixReadOnly:new DOMMatrixReadOnly(s.transform),w=Math.hypot(m.a,m.b)||1,g=Math.hypot(m.c,m.d)||1,{fontBoundingBoxAscent:S,fontBoundingBoxDescent:v}=o.measureText("\uAC00");for(let{value:R,rect:k}of h){let D=(k.height/g+S-v)/2;o.setTransform(w,0,0,g,k.left-i,k.top-M),o.fillText(R,0,D)}let{width:x,height:f}=o.canvas,b=o.getImageData(0,0,x,f).data,A=new Float32Array(Math.ceil(x/2)).fill(NaN);for(let R=0;R<A.length;R++)for(let k=0;k<f;k++){let D=R*2,L=b[(k*x+D)*4+3],U=D+1<x?b[(k*x+D+1)*4+3]:0;if(Math.max(L,U)>110){A[R]=k;break}}return{key:`${n}:${d}`,left:i+scrollX,top:M+scrollY,edge:A,cover:new Float32Array(A.length),pieces:[],kind:"text",limit:e.tagName==="H1"?4:2.3}})}function We(e,n,o){let p=new Map(o.map(t=>[t.key,t])),s=Array.from(e.querySelectorAll("[data-weather-surface]")).flatMap((t,c)=>{if(t.dataset.closed==="true"||t.closest('[data-weather-hidden="true"], [hidden]')||!t.getClientRects().length)return[];let a=t.id||String(c);return t.dataset.weatherSurface==="text"?$e(t,a,n):[Ue(t,a)]});for(let t of s){let c=p.get(t.key);if(!(!c||t.kind==="text"&&c.edge.length!==t.edge.length)){for(let a of c.pieces){let r=Math.min(t.edge.length-1,Math.floor(a.column*t.edge.length/c.edge.length));Number.isFinite(t.edge[r])&&t.pieces.push({...a,column:r})}t.cover.forEach((a,r)=>{let d=Math.min(c.edge.length-1,Math.floor(r*c.edge.length/t.edge.length));Math.abs(t.edge[r]-c.edge[d])<=(t.kind==="text"?1:4)&&(t.cover[r]=c.cover[d])})}}return s}function xe(e){let{edge:n,cover:o}=e,p=new Int32Array(n.length),s=new Int32Array(n.length),t=new Float32Array(n.length),c=new Float32Array(n.length),a=new Float32Array(n.length),r=new Float32Array(n.length),d=new Float32Array(n.length),h=new Float32Array(n.length),i=0;for(let l=0;l<n.length;){if(!Number.isFinite(n[l])){l++;continue}let M=l;for(;M+1<n.length&&Number.isFinite(n[M+1]);)M++;p.fill(l,l,M+1),s.fill(M,l,M+1),l=M+1}return{land(l,M){o[l]+=M,d[l]+=M,h[l]=.65},push(l,M){d[l]=0,h[l]=0,t[l]=Math.max(-470,Math.min(470,t[l]*.3+M))},step(l,M){if(!l)return!1;c.fill(0),a.fill(0);let m=!1,w=Math.exp(-.9*l),g=e.kind==="text",S=1.45,v=-1;for(let f=0;g&&f<o.length;f++)o[f]<S||Math.abs(t[f])>35||(v<0||o[f]>o[v])&&(v=f);if(i=v<0?0:i+l,v>=0&&(m=!0,i>=.2)){let f=o[v]*.72;M(v,f)&&(o[v]-=f,i=0)}let x=(f,b,A)=>{c[f]+=b,a[f]+=b*A};for(let f=0;f<o.length;f++){d[f]>0&&(h[f]-=l,h[f]<=0?d[f]=0:(x(f,d[f],0),m=!0));let b=o[f]-d[f];if(b<=0){r[f]=0;continue}if(f===v&&i>0){x(f,b,0);continue}let A=p[f],R=s[f],k=g||A===0&&!e.blocksLeftRainRunoff,D=g||R===n.length-1,L=t[f]*w,U=Math.min(5,Math.floor((R-A)/2)),G=k&&f-A<=U?-1:D&&R-f<=U?1:0;if(!g&&G&&b>3.15&&Math.abs(L)<12){if(r[f]+=l,r[f]<.55){x(f,b,0),m=!0;continue}let z=Math.min(.85,b*.25);x(f,z,0),b-=z,L=G*Math.min(240,85+(b-1.4)*42)}if(Math.abs(L)<5){x(f,b,0);continue}let H=f+L*l/2,E=L<0?A:R;if(H<A||H>R){if(L<0?!k:!D){x(E,b,0),m||(m=f!==E);continue}let z=Math.min(.8,Math.abs(H-E)*.32),O=g?b:Math.max(0,Math.min(b,o[E]-d[E]-1.15)),Y=Math.min(b,O*z),Q=Y>=.28&&M(E,Y)?Y:0;x(E,b-Q,Math.abs(L)>=17?L:0),m||(m=f!==E||Q>0||Y>=.28&&Math.abs(L)>25)}else{let z=Math.floor(H),O=H-z;x(z,b*(1-O),L),O>0&&x(z+1,b*O,L),m=!0}}o.set(c);for(let f=0;f<t.length;f++){let b=c[f]-d[f];b<=3.15&&(r[f]=0),t[f]=b>.035?a[f]/b:0}return m}}}var ke={spring:{density:33,speed:34,variation:42,size:3.2,spread:3.3,wind:15,sway:23,spin:1.7},summer:{density:86,speed:245,variation:170,size:.8,spread:.9,wind:-82,sway:5,spin:0},autumn:{density:29,speed:40,variation:50,size:4.6,spread:3.5,wind:23,sway:25,spin:2.3},winter:{density:96,speed:58,variation:60,size:.9,spread:1.65,wind:0,sway:9,spin:0}};function Ce(e,n,o,p,s){let{radius:t,variant:c}=o;if(p==="spring"||p==="autumn"){let l=Math.min(t,e.kind==="text"?e.limit+.8:8),M=Math.min(120,Math.max(6,Math.ceil(e.edge.length/(e.kind==="text"?3:5))));if(e.pieces.length>=M)return;for(let m of[0,-3,3,-6,6,-9,9]){let w=n+m;if(!Number.isFinite(e.edge[w])||Math.abs(e.edge[w]-e.edge[n])>4)continue;let g=e.pieces.filter(S=>Math.abs(S.column-w)<l*.65).length;if(!(g>=5)){e.pieces.push({column:w,radius:l,angle:o.angle*.76+Math.PI/3,variant:c,layer:g});break}}return}let a=p==="summer";if(a&&o.volume!==void 0){e.kind==="frame"&&s?s(e,n,o.volume):e.cover[n]+=o.volume;return}let r=e.kind==="text"?a?1:3:a?8:7,d=a?9:e.limit,h=e.kind==="text"?a?1.18:.95:.65,i=e.edge[n];for(let l=Math.max(0,n-r);l<=Math.min(e.cover.length-1,n+r);l++)if(Math.abs(e.edge[l]-i)<=(e.kind==="text"?3:6)){let M=1-Math.abs(l-n)/(r+1),m=Math.min(Math.max(0,d-e.cover[l]),t*h*M);a&&e.kind==="frame"&&s&&m>0?s(e,l,m):e.cover[l]+=m}}function Ge(e,n,o,p,s){let t=o-n,c=s-p,a=Math.max(0,Math.floor((Math.min(n,o)-e.left)/2)),r=Math.min(e.edge.length-1,Math.floor((Math.max(n,o)-e.left)/2)),d;for(let h=a;h<=r;h++){let i=e.top+e.edge[h];if(!Number.isFinite(i))continue;let l=i-Math.min(4,e.cover[h]),M=e.left+h*2,m=M+2,w=t?Math.max(0,(t>0?M-n:m-n)/t):0,g=t?Math.min(1,(t>0?m-n:M-n)/t):1,S=Math.max(w,c?(l-p)/c:0);S>g||p+w*c>i||s<l||(!d||S<d.time)&&(d={column:h,time:S,y:l})}return d}function Re(e,n,o,p,s,t,c){let a=ke[t],r=window.scrollX,d=window.scrollY;for(let h=e.length-1;h>=0;h--){let i=e[h],l=i.x+r,M=i.y+d+i.radius;i.phase+=s*2;let m=i.volume!==void 0,w=m?0:Math.sin(i.phase)*a.sway;i.x+=(i.wind+w)*s,m&&(i.speed=Math.min(420,i.speed+300*s)),i.y+=i.speed*s,i.angle+=a.spin*s;let g=i.y+d+i.radius,S,v=0,x=1/0,f=1/0;for(let b of n){if(i.slidingPast===b.key)continue;if(t==="summer"){let k=Ge(b,l,i.x+r,M,g);k&&k.time<f&&(S=b,v=k.column,x=k.y,f=k.time);continue}let A=Math.floor((i.x+r-b.left)/2);if(A<0||A>=b.edge.length)continue;let R=b.top+b.edge[A]-Math.min(b.limit,b.cover[A]);M<=R&&g>=R&&R<x&&(S=b,v=A,x=R)}if(S){let b=S.edge[Math.max(0,v-1)],R=S.edge[Math.min(S.edge.length-1,v+1)]-b;t!=="summer"&&S.kind==="frame"&&Math.abs(R)>2.1?(i.slidingPast=S.key,i.wind=Math.sign(R)*42,i.y=x-d-i.radius):(Ce(S,v,i,t,c),e.splice(h,1))}else(i.y>p+10||i.x<-35||i.x>o+35)&&e.splice(h,1)}}function pe(e,n){return{x:e.left+(n.column+.5)*2,y:e.top+e.edge[n.column]-n.radius*.38-n.layer*1.15}}function Qe(e,n,o,p,s){if(s==="spring"||s==="autumn"){for(let c of n)for(let a of c.pieces){let{x:r,y:d}=pe(c,a);oe(e,s,r-o,d-p,a.radius,a.angle,a.variant,.86)}return}let t=s==="summer";e.fillStyle=t?"#829eaf2f":"#fcfeff",e.shadowColor=t?"#b4d5e148":"#60889870",e.shadowBlur=t?0:2.5,e.shadowOffsetY=.6;for(let c of n){let{edge:a,cover:r}=c,d=c.left-o,h=c.top-p,i=m=>d+(m+.5)*2;if(t&&c.kind==="text"){let m=new Path2D,w=new Path2D;for(let g=0;g<r.length;g++){let S=r[g];if(S<.38||(r[g-1]??0)>=S||(r[g+1]??0)>S)continue;let v=Math.min(2.7,.8+S*.64),x=h+a[g]-v*.35;m.moveTo(i(g)+v,x),m.ellipse(i(g),x,v,v*.79,0,0,Math.PI*2),w.moveTo(i(g)-v*.55,x-v*.16),w.quadraticCurveTo(i(g)-v*.24,x-v*.69,i(g)+v*.28,x-v*.56)}e.fillStyle="#7b9eac48",e.fill(m),e.strokeStyle="#ffffffd0",e.lineWidth=.75,e.stroke(w),e.fillStyle="#829eaf2f";continue}let l=t?new Path2D:null,M=t?new Path2D:null;e.beginPath();for(let m=0;m<r.length;){if(r[m]<.2){m++;continue}let w=m;for(;w+1<r.length&&r[w+1]>=.2&&Math.abs(a[w+1]-a[w])<5;)w++;e.moveTo(i(m)-1,h+a[m]);for(let g=m;g<=w;g++){let S=t?Math.min(4,r[g]):Math.min(r[g],c.limit),v=h+a[g]-S;e.lineTo(i(g),v),g===m?l?.moveTo(i(g),v):l?.lineTo(i(g),v)}e.lineTo(i(w)+1,h+a[w]);for(let g=w;g>=m;g--){let S=h+a[g]+.65;e.lineTo(i(g),S),g===w?M?.moveTo(i(g),S):M?.lineTo(i(g),S)}e.closePath(),m=w+1}e.fill(),l&&M&&(e.strokeStyle="#52748648",e.lineWidth=.8,e.stroke(M),e.strokeStyle="#ffffffa8",e.lineWidth=.65,e.stroke(l))}e.shadowBlur=0,e.shadowOffsetY=0}function Ve(e,n,o){let p=e.getContext("2d"),s=document.createElement("canvas").getContext("2d",{willReadFrequently:!0});if(!p||!s)return;let t=p,c=s,a=window.matchMedia("(prefers-reduced-motion: reduce)"),r=0,d=0,h=0,i=0,l=0,M=0,m=!0,w=!0,g=!1,S=!1,v=!1,x=0,f,b,A=!1,R=!1,k=[],D=[],L=[],U=-1,G=-1,H=[],E=[],z=new WeakMap,O=Se(o),Y=ke[o],Q=o==="summer",ie=o==="spring"||o==="autumn";function ae(u,W){H.push({x:u,y:W,radius:Y.size+Math.random()*Y.spread,speed:Y.speed+Math.random()*Y.variation,wind:Y.wind+(Math.random()-.5)*24,phase:Math.random()*6,angle:Math.random()*Math.PI*2,variant:Math.floor(Math.random()*4)})}function Te(u,W,P){return E.length>=48?!1:(E.push({x:u.left+(W+.5)*2-U,y:u.top+u.edge[W]-G,radius:Math.min(2.4,.95+P),volume:P,speed:165+Math.random()*45,wind:0,phase:0,angle:0,variant:0,slidingPast:u.key}),!0)}function se(u){let W=z.get(u);return W||(W=xe(u),z.set(u,W)),W}function Me(u,W,P){se(u).land(W,P)}function Ae(u,W){let P=!1;for(let F of u)se(F).step(W,(X,q)=>Te(F,X,q))&&(P=!0);return P}function Fe(u){h=0;let W=i?Math.min(.04,(u-i)/1e3):0;i=u;let P=m,F=w||P;if(w=!1,P){m=!1,r=e.clientWidth,d=e.clientHeight;let y=Math.min(window.devicePixelRatio||1,2),C=Math.round(r*y),$=Math.round(d*y);(e.width!==C||e.height!==$)&&(e.width=C,e.height=$),t.setTransform(y,0,0,y,0,0),k=We(n,c,k),R=!1}let X=window.scrollX,q=window.scrollY;if(P||X!==U||q!==G){if(G>=0)for(let y of E)y.x+=U-X,y.y+=G-q;U=X,G=q,F=!0,D=k.filter(y=>y.top>=q-30&&y.top<=q+d+22),L=D.flatMap(y=>y.kind==="text"&&y.limit>=4?[y,y,y]:[y])}if(b&&(!v&&De(b)&&(F=!0),b=void 0),!F&&!g&&(!S||a.matches)){i=0;return}let j=S&&u>=x;if(j&&a.matches&&!R){R=!0;for(let y of k)for(let C=1;C<y.edge.length-1;C+=ie?19:y.kind==="text"?3:11)Number.isFinite(y.edge[C])&&Ce(y,C,{radius:ie?Y.size:1.8,angle:C*.7,variant:C%4},o)}if(j&&!a.matches){let y=Math.round(Y.density*(r<=700?.67:1));if(Re(H,D,r,d,W,o,Me),H.length===0)for(let C=0;C<y;C++)ae(Math.random()*r,Math.random()*d);else H.length<y&&ae(Math.random()*r,-4);if(l+=W,l>=.095&&D.length&&H.length<y+(ie?12:36)){l=0;let C=L[M++%L.length],$=Math.floor(Math.random()*C.edge.length);for(let T=0;T<C.edge.length;T++){let V=($+T)%C.edge.length;if(!Number.isFinite(C.edge[V]))continue;let Z=32+Math.random()*60,I=Y.wind*Z/(Y.speed+Y.variation/2);ae(C.left-scrollX+(V+.5)*2-I,C.top-q-Z);break}}}let B=Q&&!a.matches&&!v;B&&E.length&&Re(E,D,r,d,W,o,Me);let ce=B&&Ae(D,W);if(t.clearRect(0,0,r,d),Qe(t,D,window.scrollX,q,o),j&&!a.matches)if(o==="winter"){t.fillStyle="#f9fdff",t.strokeStyle="#6d98aa55",t.lineWidth=.7,t.beginPath();for(let y of H)t.moveTo(y.x+y.radius,y.y),t.arc(y.x,y.y,y.radius,0,2*Math.PI);t.fill(),t.stroke()}else if(Q)ge(t,H);else for(let y of H)oe(t,o,y.x,y.y,y.radius,y.angle,y.variant,.22+.78*Math.abs(Math.cos(y.phase)));B&&E.length&&ge(t,E);let he=!a.matches&&!v&&O.paint(t,W);g=ce||B&&E.length>0||he||S&&(!a.matches||u<x),g?J():i=0}function Ee(u,W){for(let P of u.pieces){let{x:F,y:X}=pe(u,P);a.matches||O.scatter(F-scrollX,X-scrollY,P.radius,W,P.variant)}u.pieces.length=0;for(let P=0;P<u.cover.length;P++){let F=u.cover[P];F<.2||P%3!==0||a.matches||O.scatter(u.left+(P+.5)*2-scrollX,u.top+u.edge[P]-F/2-scrollY,F,W)}u.cover.fill(0)}function be(u){v||u.pointerType==="touch"||(b={x:u.clientX+scrollX,y:u.clientY+scrollY,time:u.timeStamp},J())}function De(u){let W=f;f=u;let P=W&&u.time-W.time<120&&Math.hypot(u.x-W.x,u.y-W.y)<130?W:u,F=u.x-P.x,X=u.y-P.y,q=F*F+X*X,j=o==="winter",B=j?15:11,ce=Math.min(P.x,u.x)-B,he=Math.max(P.x,u.x)+B,y=(T,V)=>{let Z=q?Math.min(1,Math.max(0,((T-P.x)*F+(V-P.y)*X)/q)):0;return Math.hypot(T-(P.x+Z*F),V-(P.y+Z*X))},C=F<0?-1:1,$=!1;for(let T of D){if(T.top>Math.max(P.y,u.y)+B+T.limit||T.top+64<Math.min(P.y,u.y)-B)continue;for(let I=T.pieces.length-1;I>=0;I--){let _=T.pieces[I],{x:ee,y:te}=pe(T,_);y(ee,te)>=B||(T.pieces.splice(I,1),$=!0,a.matches||O.scatter(ee-scrollX,te-scrollY,_.radius,C,_.variant))}let V=Math.max(0,Math.floor((ce-T.left)/2)),Z=Math.min(T.cover.length-1,Math.floor((he-T.left)/2));for(let I=V;I<=Z;I++){let _=T.cover[I];if(_<.2)continue;let ee=T.left+(I+.5)*2,te=T.top+T.edge[I]-_/2,fe=1-y(ee,te)/B;if(fe<=0)continue;let de=Math.min(1,fe*1.5),ne=j?_*de*de*(3-2*de):_;if(!(ne<.02)){if(Q&&!a.matches){if(Math.abs(F)<1)continue;se(T).push(I,C*Math.min(470,30+Math.abs(F)*20)*fe),$=!0;continue}T.cover[I]=_-ne<.2?0:_-ne,$=!0,!Q&&!a.matches&&I%2===0&&ne>.16&&O.scatter(ee-scrollX,te-scrollY,ne,C,0,"sweep")}}}return $}function J(){!h&&!A&&(h=requestAnimationFrame(Fe))}function re(){w=!0,J()}function K(){m=!0,J()}let le=new ResizeObserver(K);le.observe(n);for(let u of n.querySelectorAll("[data-weather-surface]"))le.observe(u);return window.addEventListener("pointermove",be,{passive:!0}),window.addEventListener("resize",K),window.addEventListener("scroll",J,{passive:!0}),a.addEventListener("change",re),document.fonts.ready.then(K),{remeasure:K,run(u,W){S=u&&!W,v=W,i=0,re()},clear(){O.reset();for(let u of k)Ee(u,1);H.length=0,E.length=0,z=new WeakMap,R=!1,x=a.matches?0:performance.now()+610,i=0,re()},destroy(){A=!0,cancelAnimationFrame(h),le.disconnect(),window.removeEventListener("pointermove",be),window.removeEventListener("resize",K),window.removeEventListener("scroll",J),a.removeEventListener("change",re)}}}return ze(Ze);})();
+</script>
+<script>
+const projects = [{"id":"infinity-castle","title":"무한성 런처","kind":"desktop","type":"WINDOWS","summary":"내 바탕화면을 무한성으로 바꾸고 싶어서 만들었어요.","description":"무한성 배경에 창호 모양 런처를 띄우고, 자주 쓰는 앱을 비파 소리와 함께 열 수 있어요.","image":"/media/infinity-castle.webp","url":null,"guide":null},{"id":"usagi-volume","title":"우사기 귀 볼륨 조절","kind":"desktop","type":"WINDOWS","summary":"우사기 귀를 위아래로 움직여 Windows 볼륨을 조절해 보세요.","description":"바탕화면의 우사기 귀를 끌어 볼륨을 조절하는 Windows 64비트 앱입니다. 키보드 볼륨 키를 누르면 귀도 함께 움직이고, 볼륨이 100%에 도달하면 짧은 ‘뿌릿’ 동작을 볼 수 있습니다.","image":"/media/usagi-volume.webp","url":null,"guide":null,"downloads":[{"label":"무설치판 다운로드","href":"https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/usagi_volume/Usagi-Volume-exe.zip","filename":"usagi-volume-exe-V2.zip"}]},{"id":"kurimanju-beer","title":"쿠리만쥬의 생맥주 한 잔","kind":"web","type":"WEB GAME","summary":"쿠리만쥬에게 생맥주 한 잔을 따라주세요.","description":"맥주를 따르고 거품을 올린 뒤 쿠리만쥬에게 잔을 건네는 웹 미니게임입니다.","image":"/media/kurimanju-beer.webp","url":"https://kurimanjubeer.vercel.app/","guide":null},{"id":"whitechrismas","title":"WhiteChrismas","kind":"desktop","type":"WINDOWS","summary":"바탕화면과 창가에 내려앉는 포근한 겨울","description":"눈이 내리고 창 위에 쌓이는 Windows 데스크톱 앱입니다. 눈덩이와 눈사람, 겨울 장식으로 나만의 겨울을 꾸며보세요.","image":"/media/whitechrismas.webp","url":null,"guide":null,"downloads":[{"label":"WhiteChrismas ZIP 다운로드","href":"https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/whitechrismas-v0.2.24/WhiteChrismas.zip","filename":"WhiteChrismas.zip"}]},{"id":"chiikawa-winter-v3","title":"치이카와 겨울버전","kind":"desktop","type":"WINDOWS","summary":"WhiteChrismas와 함께 즐기는 치이카와의 겨울","description":"바탕화면에서 움직이는 치이카와 친구들의 겨울버전입니다. WhiteChrismas를 함께 실행하면 겨울 장식과 상호작용합니다.","image":"/media/chiikawa-winter-v3.webp","url":null,"guide":null,"downloads":[{"label":"치이카와 겨울버전 ZIP 다운로드","href":"https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/chiikawa-winter-v3-v0.6.8/Chiikawa_winter_v3.zip","filename":"Chiikawa_winter_v3.zip"}]},{"id":"hyeonbit-rug","title":"현빗러그","kind":"desktop","type":"WINDOWS","summary":"바탕화면 위에서 펼치는 나만의 검술","description":"러그를 잡아 옮기고, 다양한 호흡의 검기로 잘라보는 Windows 무설치 앱입니다.","image":"/media/hyeonbit-rug.webp","url":null,"guide":null,"downloads":[{"label":"Windows 무설치 ZIP 다운로드 · 약 171MB","href":"https://github.com/Ahnjunghyeon/Hyeonbitsub/releases/download/rug-v0.1.0/Hyeonbit-Rug.zip","filename":"Hyeonbit-Rug.zip"}]},{"id":"chiikawa-license","title":"치이카와 자격증 시험","kind":"web","type":"WEB APP","summary":"치이카와 친구들과 함께하는 자격증 시험","description":"치이카와 세계관으로 즐기는 제초 자격증 시험 웹앱입니다.","image":"/media/chiikawa-license.webp","url":"https://ckwl.vercel.app/","guide":null},{"id":"chiikawa-windows","title":"치이카와 Windows","kind":"desktop","type":"WINDOWS","summary":"WINDOWS용 바탕화면 치이카와 굿즈","description":"치이카와·하치와레·우사기·모몽가가 캐릭터로 구성되어있습니다.","image":"/media/chiikawa-windows.webp","url":null,"guide":"https://app.notion.com/p/Windows-3feb927d091c81079696fd0a07485589?source=copy_link","downloads":[{"label":"Windows 앱 ZIP 다운로드","href":"https://github.com/Ahnjunghyeon/Hyeonbit/releases/download/Chiikawa/Chiikawa.v2.zip","filename":"Chiikawa.v2.zip"}]},{"id":"chiikawa-assets","title":"치이카와 프롬프트","kind":"web","type":"GUIDE","summary":"Assets와 프롬프트로 바탕화면 캐릭터 앱 만들기","description":"이미지 assets를 준비하고 GPT-ASTRA에 구현 프롬프트를 입력해 Windows 캐릭터 앱을 만드는 가이드입니다.","image":"/media/chiikawa-assets.webp","url":null,"guide":"https://app.notion.com/p/GPT-ASTRA-Assets-3feb927d091c81ae926cd1e7b7d6deec?source=copy_link","downloads":[{"label":"Assets ZIP 다운로드","href":"/downloads/Chiikawa_Assets.zip","filename":"Chiikawa_Assets.zip"}]},{"id":"chiikawa-mac","title":"치이카와 Mac","kind":"desktop","type":"macOS","summary":"Apple Silicon 맥에서 실행하는 치이카와 데스크톱 앱","description":"Apple Silicon(arm64) Mac용 Chiikawa 앱입니다. macOS 13 이상에서 사용할 수 있습니다.","image":"/media/chiikawa-mac.webp","url":null,"guide":null,"downloads":[{"label":"Mac 앱 ZIP 다운로드","href":"/downloads/Chiikawa_Mac.zip","filename":"Chiikawa_Mac.zip","unavailable":true}]},{"id":"flowmark","title":"Flowmark","kind":"web","type":"WEB APP","summary":"중요한 시장 흐름을 빠르게 확인하는 경제 뉴스 서비스","description":"기존 NEWDAM을 리디자인해, 쏟아지는 경제 뉴스 속에서 지금 먼저 봐야 할 이슈와 관련 종목을 더 빠르게 파악할 수 있도록 만든 서비스입니다.","image":"/media/flowmark.webp","url":"https://j-flowmark.vercel.app/","guide":null},{"id":"bap","title":"BAP.P","kind":"web","type":"WEB APP","summary":"밥 프레지던트 — 식사 선택을 더 재미있게 만드는 모바일 중심 서비스","description":"매번 반복되는 메뉴 고민을 조금 더 가볍고 재미있게 해결하기 위해 만든 서비스입니다.","image":"/media/bap.webp","url":"https://bap-p.vercel.app/","guide":null},{"id":"usagi","title":"USAGI","kind":"web","type":"WEB APP","summary":"우리 사이의 기류를 해석하는 AI 관계 분석 서비스","description":"대화 데이터를 바탕으로 커뮤니케이션 패턴과 관계의 흐름을 리포트 형태로 보여주는 AI 기반 서비스입니다.","image":"/media/usagi.webp","url":"https://usagivico.vercel.app/","guide":null},{"id":"folder-tree","title":"Folder Tree","kind":"web","type":"WEB APP","summary":"폴더의 구조만 빠르게 복제하는 웹 전용 도구","description":"기존 폴더 안의 파일은 제외하고 디렉터리 구조만 분석해 새로운 빈 폴더 구조로 만들어주는 서비스입니다.","image":"/media/folder-tree.webp","url":"https://foldertree99.vercel.app/","guide":null},{"id":"file-bowling","title":"File Bowling","kind":"desktop","type":"WINDOWS","summary":"바탕화면의 파일을 볼링처럼 날리는 Windows 설치형 프로그램","description":"실제 파일 위치는 건드리지 않고, 데스크톱 위 아이콘을 물리 오브젝트처럼 굴려 잠깐의 재미를 주는 Windows용 인터랙티브 프로그램입니다.","image":"/media/file-bowling.webp","url":null,"guide":null,"downloads":[{"label":"Windows 설치파일 다운로드","href":"/downloads/File-Bowling-0.1.0-x64-setup.exe","filename":"File-Bowling-0.1.0-x64-setup.exe"},{"label":"ZIP으로 받기","href":"/downloads/File-Bowling-0.1.0-x64-setup.zip","filename":"File-Bowling-0.1.0-x64-setup.zip"}]}];
+const $ = selector => document.querySelector(selector);
+const stage = $('.scene');
+const sequence = $('.sequence');
+const inside = $('.inside');
+const line = $('.progress i');
+const percent = $('.percent');
+const stepLabel = $('.step');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = value => Math.max(0, Math.min(1, value));
+const range = (p, start, end) => clamp((p - start) / (end - start));
+const ease = value => value * value * (3 - 2 * value);
+let scheduled = false;
+
+const art = $('.art');
+const poster = $('.poster-content');
+const title = $('.poster-title');
+const vibeCard = $('.browser-hi');
+const titleMetrics = document.createElement('canvas').getContext('2d');
+
+function fitPosterTitle(portrait) {
+ const style = getComputedStyle(title);
+ titleMetrics.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+ const glyphs = titleMetrics.measureText(title.textContent);
+ const scaleX = art.clientWidth * (portrait ? .99 : .96) / title.offsetWidth;
+ const scaleY = art.clientHeight * (portrait ? .48 : .54) / (glyphs.actualBoundingBoxAscent + glyphs.actualBoundingBoxDescent);
+ title.style.setProperty('--title-x', scaleX);
+ title.style.setProperty('--title-y', scaleY);
+}
+function draw() {
+ scheduled = false;
+ const height = stage.clientHeight;
+ const width = stage.clientWidth;
+ const distance = Math.max(1, sequence.offsetHeight - height);
+ const progress = clamp(-sequence.getBoundingClientRect().top / distance);
+ const p = reduced.matches ? 0 : progress;
+ const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches;
+ fitPosterTitle(portrait);
+ const zoom = range(p, 0, .84);
+ const travel = ease(range(p, 0, .64));
+ const pivotX = portrait ? .25 : .253;
+ const pivotY = .217;
+ const driftX = width * (.5 - pivotX) * travel;
+ const driftY = (height / 2 - art.offsetTop - art.offsetHeight * pivotY) * travel;
+ vibeCard.style.transformOrigin = `${pivotX * 100}% ${pivotY * 100}%`;
+ vibeCard.style.transform = `translate(${driftX}px,${driftY}px) rotate(${travel * 9}deg) scale(${Math.pow(portrait ? 5 : 7, zoom)})`;
+ vibeCard.style.opacity = 1 - ease(range(p, .52, .82));
+ poster.style.transform = `translateY(${-p * 19}%)`;
+ poster.style.opacity = 1 - ease(range(p, .01, .42));
+ poster.dataset.weatherHidden = String(p >= .36);
+ const arrival=ease(range(p,.59,.96));
+ inside.style.opacity = arrival;
+ inside.dataset.weatherHidden = String(arrival < .96);
+ inside.style.transform = 'scale(' + (.92 + .08 * arrival) + ')';
+ line.style.transform = 'scaleX(' + p + ')';
+ percent.textContent = String(Math.round(p * 100)).padStart(2, '0') + ' / 100';
+ stepLabel.textContent = p < .42 ? '스크롤로 작업실 들어가기' : p < .78 ? '작업실로 들어가는 중' : '작업실';
+ if (distance > 1 && window.scrollY <= distance + height) document.dispatchEvent(new Event('weather-layout'));
+}
+function schedule() {
+ if (scheduled) return;
+ scheduled = true;
+ requestAnimationFrame(draw);
+}
+addEventListener('scroll', schedule, {passive:true});
+addEventListener('resize', schedule);
+reduced.addEventListener('change', schedule);
+draw();
+
+const grid = $('.grid');
+for (const project of projects.slice(0, 3)) {
+ const image = document.createElement('img');
+ image.src = project.image;
+ image.alt = '';
+ $('.inside-previews').append(image);
+}
+const dialog = $('#details');
+let opener;
+function link(label, url) {
+ const anchor = document.createElement('a');
+ anchor.textContent = label + ' ↗';
+ anchor.href = url;
+ anchor.target = '_blank';
+ anchor.rel = 'noopener noreferrer';
+ return anchor;
+}
+function openProject(project, card) {
+ opener = card;
+ $('#detail-title').textContent = project.title;
+ $('.detail-type').textContent = project.type;
+ $('.detail-text').textContent = project.description;
+ $('.dialog-poster').src = project.image;
+ const actions = [];
+ if (project.url) actions.push(link('바로 체험하기', project.url));
+ if (project.guide) actions.push(link('가이드 열기', project.guide));
+ for (const download of project.downloads ?? []) {
+  if (download.unavailable) {
+   const notice = document.createElement('span');
+   notice.textContent = download.label + ' · 파일 준비 중';
+   actions.push(notice);
+   continue;
+  }
+  const target = link(download.label, download.href);
+  if (download.href.startsWith('/')) {
+   target.removeAttribute('target');
+   target.download = download.filename;
+  }
+  actions.push(target);
+ }
+ $('.dialog-links').replaceChildren(...actions);
+ dialog.showModal();
+}
+$('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => opener?.focus());
+const requestedProject = new URLSearchParams(location.search).get('project');
+for (const project of projects) {
+ const card = document.createElement('button');
+ card.className = 'card';
+ card.type = 'button';
+ card.dataset.kind = project.kind;
+ card.innerHTML = '<span class="cover"><img loading="lazy" alt=""><span class="arrow" aria-hidden="true">↗</span></span><span class="type"></span><strong></strong><span class="desc"></span>';
+ const cover = card.querySelector('.cover');
+ cover.id = 'weather-card-' + project.id;
+ cover.dataset.weatherSurface = 'frame';
+ card.querySelector('img').src = project.image;
+ card.querySelector('strong').textContent = project.title;
+ card.querySelector('.type').textContent = project.type;
+ card.querySelector('.desc').textContent = project.summary;
+ card.addEventListener('click', () => openProject(project, card));
+ grid.append(card);
+ if (project.id === requestedProject) openProject(project, card);
+}
+for (const filter of document.querySelectorAll('.filters button')) {
+ filter.addEventListener('click', () => {
+  for (const button of document.querySelectorAll('.filters button')) button.setAttribute('aria-pressed', button === filter);
+  for (const card of grid.children) card.hidden = filter.dataset.filter !== 'all' && card.dataset.kind !== filter.dataset.filter;
+  document.dispatchEvent(new Event('weather-layout'));
+ });
+}
+const seasons = {
+ spring:{name:'봄',weather:'벚꽃'}, summer:{name:'여름',weather:'비'},
+ autumn:{name:'가을',weather:'낙엽'}, winter:{name:'겨울',weather:'눈'}
+};
+const month = Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric'}).format(new Date()));
+const initialSeason = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][month-1];
+const seasonButtons = [...document.querySelectorAll('.season-picker button')];
+const weatherCanvas = $('.play-weather-layer');
+let weatherScene, season;
+let running = true;
+
+function syncWeather(){
+ weatherCanvas.dataset.suspended = String(dialog.open);
+ weatherScene?.run(running, dialog.open);
+ const toggle=$('.weather-toggle');
+ const clear=$('.weather-clear');
+ toggle.textContent=running?'멈춤':'재생';
+ toggle.setAttribute('aria-pressed',String(!running));
+ toggle.setAttribute('aria-label',seasons[season].weather+(running?' 멈추기':' 다시 내리기'));
+ toggle.title=toggle.getAttribute('aria-label');
+ clear.textContent=season==='summer'?'물 비우기':'쓸기';
+ clear.setAttribute('aria-label',season==='summer'?'고인 빗물 흘리기':'쌓인 '+seasons[season].weather+' 치우기');
+ clear.title=clear.getAttribute('aria-label');
+}
+function selectSeason(next){
+ if(next===season) return;
+ weatherScene?.destroy();
+ season=next;
+ document.documentElement.dataset.season=season;
+ for(const button of seasonButtons) button.setAttribute('aria-pressed',String(button.dataset.season===season));
+ $('.season-name').textContent=seasons[season].name + ' 작업실';
+ weatherScene=HyeonWeather.createWeatherScene(weatherCanvas, document.body, season);
+ syncWeather();
+}
+seasonButtons.forEach(button=>button.addEventListener('click',()=>selectSeason(button.dataset.season)));
+$('.weather-toggle').addEventListener('click',()=>{running=!running;syncWeather();});
+$('.weather-clear').addEventListener('click',()=>weatherScene?.clear());
+document.addEventListener('weather-layout',()=>weatherScene?.remeasure());
+new MutationObserver(syncWeather).observe(dialog,{attributes:true,attributeFilter:['open']});
+selectSeason(initialSeason);
+</script>
+</body>
+</html>
