@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { reelsViews } from "./reels-views";
 import { SeasonWindow, type WeatherState } from "./season-window";
 import { WeatherLayer } from "./weather-layer";
 import { currentSeason, seasonDetails, type Season } from "./seasons";
@@ -266,6 +267,37 @@ const projects: Project[] = [
   },
 ];
 
+// Keep the full project registry for existing shared ?project= links.
+const chiikawaVersions = [
+  { id: "chiikawa-windows", label: "V1" },
+  { id: "chiikawa-assets", label: "치이카와 프롬프트" },
+  { id: "chiikawa-mac", label: "(임시) 맥[mac]" },
+  { id: "chiikawa-winter-v3", label: "치이카와 최종 Ver." },
+];
+const miscIds = ["file-bowling", "folder-tree", "bap", "usagi", "flowmark"];
+const miscProjects = miscIds.map((id) => projects.find((project) => project.id === id)!);
+const homeProjects = projects.filter((project) =>
+  !miscIds.includes(project.id) &&
+  !chiikawaVersions.some((version) => version.id === project.id && version.id !== "chiikawa-winter-v3")
+);
+
+function ReelsViews({ id }: { id: string }) {
+  if (!Object.prototype.hasOwnProperty.call(reelsViews, id)) return null;
+  const views = reelsViews[id as keyof typeof reelsViews];
+  const exact = views === null ? "미입력" : new Intl.NumberFormat("ko-KR").format(views) + "회";
+  const display = views === null ? "—" : new Intl.NumberFormat("ko-KR", { notation: "compact", maximumFractionDigits: 1 }).format(views) + " 회";
+  return (
+    <span className="reels-views" id={`reels-views-${id}`} title={`릴스 조회수 ${exact}`} aria-label={`릴스 조회수 ${exact}`}>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <path d="M3 9h18M8 3l4 6m3-6 4 6m-8 3 5 3-5 3z" />
+      </svg>
+      <span className="reels-label">릴스<span className="reels-label-long"> 조회수</span></span>
+      <strong>{display}</strong>
+    </span>
+  );
+}
+
 const instagramHandle = "@hey.hyeonnn";
 const instagramUrl = "https://www.instagram.com/hey.hyeonnn?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==";
 
@@ -275,7 +307,7 @@ function ArrowUpRight() {
 
 function ProjectMedia({ project, modal = false }: { project: Project; modal?: boolean }) {
   const isInfinityCastle = project.id === "infinity-castle";
-  if (project.media.cover && (!modal || project.id === "usagi-volume" || isInfinityCastle)) {
+  if (project.media.cover && (!modal || project.id === "usagi-volume" || project.id === "kurimanju-beer" || isInfinityCastle)) {
     return (
       <div className="project-media">
         <img
@@ -340,7 +372,7 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
       <div className={cls}>
         <div className="desktop-app-frame">
           <div className="desktop-app-bar">
-            <span>{project.title}</span>
+            <span>{!modal && project.id === "chiikawa-winter-v3" ? "치이카와" : project.title}</span>
             <span aria-hidden="true">— □ ×</span>
           </div>
           {app && <img src={app} alt={`${project.title} 데스크톱 프로그램 화면`} loading="lazy" decoding="async" />}
@@ -361,6 +393,75 @@ function ProjectMedia({ project, modal = false }: { project: Project; modal?: bo
   );
 }
 
+function ProjectActions({ project, onSelect }: { project: Project; onSelect: (project: Project) => void }) {
+  return (
+    <div className="play-actions">
+      {project.notionUrl ? (
+        <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
+      ) : project.downloads?.length ? (
+        <a href={project.downloads[0].href} download={project.downloads[0].filename}>
+          {(project.id === "usagi-volume" || project.id === "infinity-castle") ? project.downloads[0].label : "앱 ZIP 다운로드"} ↓
+        </a>
+      ) : project.href ? (
+        <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "웹에서 열기"} <ArrowUpRight /></a>
+      ) : project.download ? (
+        <a href={project.download.primary} download={project.download.filename}>다운로드 ↓</a>
+      ) : (
+        <span className="coming-soon">Windows app</span>
+      )}
+      <button type="button" onClick={() => onSelect(project)}>상세 보기</button>
+    </div>
+  );
+}
+
+function MiscCard({ onSelect }: { onSelect: (project: Project) => void }) {
+  const [slide, setSlide] = useState({ index: 0, direction: 1 });
+  const project = miscProjects[slide.index];
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const suppressClick = useRef(false);
+  const move = (direction: number) => setSlide((prev) => ({
+    index: (prev.index + direction + miscProjects.length) % miscProjects.length,
+    direction,
+  }));
+  return (
+    <article className="play-card play-card-misc" id="project-misc" data-weather-surface="frame" aria-label="잡동사니 프로젝트">
+      <div className="misc-heading">
+        <h2>잡동사니</h2>
+        <div className="misc-controls" aria-label="프로젝트 슬라이드 조작">
+          <button type="button" onClick={() => move(-1)} aria-label="이전 프로젝트">‹</button>
+          <span className="misc-position" aria-live="polite">{slide.index + 1} / {miscProjects.length}</span>
+          <button type="button" onClick={() => move(1)} aria-label="다음 프로젝트">›</button>
+        </div>
+      </div>
+      <div className="misc-content" data-direction={slide.direction}>
+        <div className="misc-visual-wrap"
+          onTouchStart={(event) => { suppressClick.current = false; touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+          onTouchEnd={(event) => {
+            const start = touchStart.current;
+            touchStart.current = null;
+            if (!start) return;
+            const dx = event.changedTouches[0].clientX - start.x;
+            const dy = event.changedTouches[0].clientY - start.y;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { suppressClick.current = true; move(dx < 0 ? 1 : -1); }
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}>
+          <button key={project.id} className="project-visual misc-slide" type="button" onClick={() => {
+            if (!suppressClick.current) onSelect(project);
+            suppressClick.current = false;
+          }} aria-label={project.title + " 상세 보기"}>
+            <ProjectMedia project={project} />
+          </button>
+        </div>
+        <div className="play-card-copy misc-slide" key={project.id} aria-live="polite">
+          <h3>{project.title}</h3>
+          <p>{project.summary}</p>
+          <ProjectActions project={project} onSelect={onSelect} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [season, setSeason] = useState<Season | null>(null);
@@ -374,27 +475,27 @@ export default function Home() {
   useEffect(() => {
     if (season) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", seasonDetails[season].background);
   }, [season]);
-  const routeInitializedRef = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (!routeInitializedRef.current) {
-      routeInitializedRef.current = true;
-      const projectId = url.searchParams.get("project");
-      if (projectId) {
-        const routedProject = projects.find((project) => project.id === projectId);
-        if (routedProject) {
-          setSelected(routedProject);
-          return;
-        }
-      }
-    }
 
-    if (selected) url.searchParams.set("project", selected.id);
+  // Open old deep links on load. Keep all query parameters besides project intact.
+  useEffect(() => {
+    const syncRoute = () => {
+      const projectId = new URL(window.location.href).searchParams.get("project");
+      setSelected(projects.find((project) => project.id === projectId) ?? null);
+    };
+    syncRoute();
+    window.addEventListener("popstate", syncRoute);
+    return () => window.removeEventListener("popstate", syncRoute);
+  }, []);
+
+  const selectProject = useCallback((project: Project | null) => {
+    const url = new URL(window.location.href);
+    if (project) url.searchParams.set("project", project.id);
     else url.searchParams.delete("project");
-    window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [selected]);
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    setSelected(project);
+  }, []);
 
   useEffect(() => {
     if (!selected) return;
@@ -404,7 +505,7 @@ export default function Home() {
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") selectProject(null);
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -413,7 +514,7 @@ export default function Home() {
       window.removeEventListener("keydown", onKeyDown);
       previouslyFocusedRef.current?.focus();
     };
-  }, [selected]);
+  }, [selected, selectProject]);
 
   function selectSeason(value: Season) {
     const pending = seasonTransition.current;
@@ -493,36 +594,45 @@ export default function Home() {
 
       <section className="play-projects play-shell" id="projects" aria-label="만든 앱">
         <div className="play-grid">
-          {projects.map((project, index) => (
+          {homeProjects.map((project, index) => (
               <article className={`play-card play-card-${project.id}${index === 0 ? " play-card-featured" : ""}`} id={`project-${project.id}`} data-weather-surface="frame" key={project.id}>
                 {index === 0 && (
                   <div className="play-window-tab" data-weather-surface="frame" aria-hidden="true"><i /><i /><i /></div>
                 )}
-                <button className="project-visual" type="button" onClick={() => setSelected(project)} aria-label={`${project.title} 상세 보기`}>
+                <button className="project-visual" type="button" onClick={() => selectProject(project)} aria-label={project.id === "chiikawa-winter-v3" ? "치이카와 최종 버전 상세 보기" : `${project.title} 상세 보기`}
+                  aria-describedby={Object.prototype.hasOwnProperty.call(reelsViews, project.id) ? `reels-views-${project.id}` : undefined}>
                   <ProjectMedia project={project} />
+                  <ReelsViews id={project.id} />
                 </button>
                 <div className="play-card-copy">
-                  <h2>{project.title}</h2>
-                  <p>{project.summary}</p>
-                  <div className="play-actions">
-                    {project.notionUrl ? (
-                      <a href={project.notionUrl} target="_blank" rel="noreferrer">설명·다운로드 <ArrowUpRight /></a>
-                    ) : project.downloads?.length ? (
-                      <a href={project.downloads[0].href} download={project.downloads[0].filename}>
-                        {(project.id === "usagi-volume" || project.id === "infinity-castle") ? project.downloads[0].label : "앱 ZIP 다운로드"} ↓
-                      </a>
-                    ) : project.href ? (
-                      <a href={project.href} target="_blank" rel="noreferrer">{project.id === "kurimanju-beer" ? "게임 하기" : "웹에서 열기"} <ArrowUpRight /></a>
-                    ) : project.download ? (
-                      <a href={project.download.primary} download={project.download.filename}>다운로드 ↓</a>
-                    ) : (
-                      <span className="coming-soon">Windows app</span>
-                    )}
-                    <button type="button" onClick={() => setSelected(project)}>상세 보기</button>
-                  </div>
+                  {project.id === "chiikawa-winter-v3" ? (
+                    <>
+                      <h2>치이카와</h2>
+                      <p>바탕화면에서 만나는 치이카와 친구들</p>
+                      <div className="chiikawa-version-links" aria-label="치이카와 버전 선택">
+                        {chiikawaVersions.map((version) => (
+                          <a key={version.id} className={version.id === project.id ? "version-final" : ""} href={`?project=${version.id}`}
+                            onClick={(event) => {
+                              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                              event.preventDefault();
+                              selectProject(projects.find((item) => item.id === version.id)!);
+                            }}>
+                            {version.label}
+                          </a>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <h2>{project.title}</h2>
+                      <p>{project.summary}</p>
+                      <ProjectActions project={project} onSelect={selectProject} />
+                    </>
+                  )}
                 </div>
               </article>
           ))}
+          <MiscCard onSelect={selectProject} />
         </div>
       </section>
 
@@ -546,11 +656,11 @@ export default function Home() {
       </footer>
 
       {selected && (
-        <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}>
+        <div className="modal-backdrop" role="presentation" onClick={() => selectProject(null)}>
           <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}>
             <div className="modal-topbar">
               <div><span>{selected.number}</span><span className="category-pill active">{selected.category}</span></div>
-              <button ref={closeButtonRef} type="button" onClick={() => setSelected(null)} aria-label="모달 닫기">✕</button>
+              <button ref={closeButtonRef} type="button" onClick={() => selectProject(null)} aria-label="모달 닫기">✕</button>
             </div>
             <div className={`modal-image-wrap modal-media-${selected.mediaKind} modal-project-${selected.id}`}><ProjectMedia project={selected} modal /></div>
             <div className="modal-content">

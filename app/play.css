@@ -262,3 +262,181 @@
   .play-actions a { flex: 1 1 auto; }
   .play-actions button { flex: 0 0 auto; }
 }
+
+/* Shared version card and compact, season-aware Reels counters. */
+.reels-views {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 24px);
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  background: rgba(19,21,25,.78);
+  color: #fff;
+  box-shadow: 0 2px 9px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.reels-views svg { flex-shrink: 0; opacity: .94; }
+.reels-views strong { font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.chiikawa-version-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+  margin-top: auto;
+}
+.chiikawa-version-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 9px;
+  text-align: center;
+  line-height: 1.35;
+  font-size: 13px;
+  font-weight: 650;
+  border: 1px solid var(--play-line);
+  border-radius: 999px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: background-color .2s ease;
+}
+.chiikawa-version-links a:hover { background: var(--play-hover); }
+.chiikawa-version-links a.version-final {
+  background: var(--play-rose);
+  color: white;
+  border-color: var(--play-link);
+}
+.chiikawa-version-links a.version-final:hover { background: var(--play-primary-hover); }
+.chiikawa-version-links a:focus-visible, .misc-controls button:focus-visible {
+  outline: 2px solid var(--play-link);
+  outline-offset: 3px;
+}
+
+/* Five small projects share one final card. */
+.play-card-misc { grid-column: 1 / -1; }
+.misc-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 12px; }
+.misc-heading h2 { margin: 0; font-size: clamp(21px,3vw,29px); letter-spacing: -.045em; }
+.misc-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.misc-controls button {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  font-size: 24px; line-height: 1; border: 1px solid var(--play-line);
+  border-radius: 50%; background: transparent; color: var(--play-ink); cursor: pointer;
+}
+.misc-controls button:hover { background: var(--play-hover); }
+.misc-position { font-size: 12px; color: var(--play-muted); font-variant-numeric: tabular-nums; }
+.misc-content { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(10px,3vw,30px); min-width: 0; overflow: hidden; }
+.misc-content .play-card-copy { min-width: 0; }
+.misc-content h3 { margin: 0; font-size: clamp(21px,3vw,32px); letter-spacing: -.045em; line-height: 1.15; }
+.misc-visual-wrap { overflow: hidden; border-radius: 14px; touch-action: pan-y; }
+@media (prefers-reduced-motion: no-preference) {
+  .misc-content[data-direction="-1"] { --slide-offset: -18px; }
+  .misc-content[data-direction="1"] { --slide-offset: 18px; }
+  .misc-slide { animation: misc-enter .27s ease-out both; }
+  @keyframes misc-enter { from { opacity: .25; transform: translateX(var(--slide-offset)); } to { opacity: 1; transform: translateX(0); } }
+}
+@media (max-width: 700px) {
+  .chiikawa-version-links { grid-template-columns: 1fr; gap: 4px; }
+  .chiikawa-version-links a { min-height: 30px; font-size: 11px; padding: 5px 4px; }
+  .reels-views { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 4px 6px; font-size: 10px; gap: 3px; }
+  .reels-views strong { font-size: 10px; }
+  .reels-views svg { width: 12px; height: 12px; }
+  .reels-label-long { display: none; }
+  .misc-content { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .misc-content .play-card-copy { padding: 12px 6px 4px; }
+  .play-card-misc .misc-content .play-actions { flex-direction: row; }
+  .misc-heading { padding: 2px 4px 8px; }
+  .misc-controls button { width: 32px; height: 32px; }
+}
+
+
+/* Consistent project-card hierarchy while retaining the existing seasonal palette. */
+.play-grid { gap: 22px; }
+.play-site .play-card {
+  padding: 12px;
+  border-color: color-mix(in srgb, var(--play-line) 72%, var(--play-card));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--play-ink) 6%, transparent);
+}
+.play-site .play-card-featured {
+  padding: 16px;
+  border-color: var(--play-line);
+}
+.play-card .project-visual { flex-shrink: 0; isolation: isolate; }
+.play-card-copy { padding: 17px 8px 6px; }
+.play-card:not(.play-card-featured) .play-card-copy h2,
+.misc-content h3 {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.play-card-copy p { color: var(--play-muted); margin: 9px 0 20px; }
+.play-actions { gap: 8px; }
+.play-actions a {
+  border-color: color-mix(in srgb, var(--play-line) 85%, var(--play-card));
+  background: color-mix(in srgb, var(--play-link) 9%, var(--play-card));
+  color: var(--play-ink);
+}
+.play-actions a:hover { background: var(--play-hover); }
+.play-actions button { color: var(--play-muted); }
+.play-actions button:hover { color: var(--play-ink); }
+.chiikawa-version-links a { min-height: 38px; background: color-mix(in srgb, var(--play-link) 6%, var(--play-card)); }
+.play-card .project-visual:focus-visible, .play-actions :is(a,button):focus-visible {
+  outline: 2px solid var(--play-link);
+  outline-offset: 3px;
+}
+.misc-heading { padding: 4px 8px 14px; }
+.misc-controls button { background: color-mix(in srgb, var(--play-link) 8%, var(--play-card)); }
+.play-card-misc .misc-content { gap: 24px; }
+.play-card-misc .play-card-copy { padding-right: 16px; }
+.play-card .media-project-chiikawa-winter-v3 .desktop-app-frame > img {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+
+/* Kurimanju: use the exact same cover and 16:10 composition as the main card. */
+.play-site .modal-image-wrap.modal-project-kurimanju-beer {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  height: auto;
+  flex-shrink: 0;
+}
+.play-site .modal-project-kurimanju-beer .project-media {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+}
+.play-site .modal-project-kurimanju-beer .project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .play-site .play-card { transition: border-color .2s ease, box-shadow .22s ease, background-color .24s ease, color .24s ease; }
+  .play-site .play-card:hover { border-color: var(--play-line); box-shadow: 0 8px 24px color-mix(in srgb, var(--play-ink) 10%, transparent); }
+}
+@media (max-width: 700px) {
+  .play-grid { gap: 12px; }
+  .play-site .play-card:not(.play-card-featured) { padding: 8px; }
+  .play-site .play-card-featured { padding: 12px; }
+  .play-card-copy { padding: 12px 4px 4px; }
+  .play-card:not(.play-card-featured) .play-card-copy h2 { font-size: clamp(15px, 3.4vw, 22px); }
+  .play-card:not(.play-card-featured) .play-card-copy p { margin: 6px 0 12px; }
+  .play-card:not(.play-card-featured) .play-actions a,
+  .play-card:not(.play-card-featured) .play-actions button { min-height: 36px; }
+  .chiikawa-version-links a { min-height: 31px; }
+  .misc-heading { padding: 3px 4px 10px; }
+  .play-card-misc .misc-content { gap: 0; }
+  .play-card-misc .play-card-copy { padding: 12px 6px 4px; }
+}
